@@ -2,7 +2,7 @@
     <!-- Required for the app to reach the backend API. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Tijara M1-M5"
+        android:label="Tijara v1"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">

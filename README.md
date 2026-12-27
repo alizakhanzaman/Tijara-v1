@@ -19,7 +19,7 @@ Multi-tenant, AI-powered retail management for small retailers in Pakistan. Cust
 | `backend/` | Node.js, Express, Prisma, MySQL 8 | `http://localhost:4000` |
 | `ai-service/` | Python 3.12, FastAPI, Gemini, FAISS | `http://127.0.0.1:8001` |
 | `admin-dashboard/` | Static page served by the backend | `http://localhost:4000/console/` |
-| `mobile/` | Flutter (Android app "Tijara M1-M5") | – |
+| `mobile/` | Flutter (Android app "Tijara v1") | – |
 
 Databases: `tijara_m1_m5` for the app and `tijara_m1_m5_test` for automated tests.
 
