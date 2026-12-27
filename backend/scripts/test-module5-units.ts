@@ -335,6 +335,25 @@ async function main() {
     const attaOffers = await getActiveOffersForReply(retailerId, "do you have atta?", 3);
     check("a question naming Atta ranks the Atta promotion first", /🏷️ 25% OFF Atta/.test(attaOffers[0]), attaOffers[0]);
 
+    console.log("\n[N] a question about the customer's own order is not a shop-hours/location question");
+    const { answerShopInfo } = await import("../src/modules/agent/agent.service.ts");
+    await prisma.retailerProfile.create({ data: { retailer_id: retailerId, business_name: "Units Shop", business_type: "Grocery", operating_hours: "9am - 9pm", city: "Lahore", phone_number: "03000000000" } });
+    for (const q of [
+      "Mera order kab tak aaye ga?", "mera order kab tak ayega", "Order kab tak mile ga?", "meri delivery kab tak pohanche gi",
+      "Where is my order?", "mera parcel kahan hai?", "What time will my order arrive?", "Mera pichla order kab tak pohnchega?",
+    ]) {
+      const a = await answerShopInfo(retailerId, q);
+      check(`"${q}" does not get hours or location`, a === null, a ?? "");
+    }
+    for (const [q, want] of [
+      ["Kab tak khule hain?", "9am - 9pm"], ["dukaan kab tak khuli hai", "9am - 9pm"], ["What time do you close?", "9am - 9pm"],
+      ["Order kab tak de sakte hain?", "9am - 9pm"], ["mera order lene aana hai, kab band hota hai? timing?", "9am - 9pm"],
+      ["Where is your shop located?", "Lahore"], ["aap kahan ho?", "Lahore"], ["Contact number?", "03000000000"],
+    ]) {
+      const a = await answerShopInfo(retailerId, q);
+      check(`"${q}" is still answered from the profile`, a?.includes(want) === true, String(a));
+    }
+
     console.log(`\n${failures === 0 ? "ALL PASSED ✅" : `${failures} CHECK(S) FAILED ❌`}`);
   } finally {
     if (retailerId) {
@@ -347,6 +366,7 @@ async function main() {
       await prisma.bundle.deleteMany({ where: { retailer_id: retailerId } });
       await prisma.promotionSuggestion.deleteMany({ where: { retailer_id: retailerId } });
       await prisma.product.deleteMany({ where: { retailer_id: retailerId } });
+      await prisma.retailerProfile.deleteMany({ where: { retailer_id: retailerId } });
       await prisma.retailer.deleteMany({ where: { retailer_id: retailerId } });
       await prisma.user.deleteMany({ where: { user_id: userId } });
     }

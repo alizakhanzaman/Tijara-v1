@@ -121,15 +121,31 @@ const NO_FAKE_ORDER_INSTRUCTION =
   "make up an order summary or total. If the customer wants to order, ask them to " +
   "state the item name and quantity so the ordering system can handle it.";
 
+// The profile holds only name, type, city, hours and phone. Asked about anything else
+// ("Do you deliver to Gulberg?", "Can I pay with JazzCash?") the model used to say yes,
+// a promise the shop never made. It must send the customer to the shop instead.
+const noInventedFactsInstruction = (phone?: string) =>
+  " The details above are ALL you know about this shop. If the customer asks about " +
+  "anything else to do with the shop (delivery, payment methods, returns or exchange, " +
+  "warranty, discounts, branches, stock dates, the status of an earlier order), do NOT " +
+  "say yes or no, guess, or promise anything: politely say you don't have that detail and " +
+  `ask them to contact the shop${phone?.trim() ? ` at ${phone.trim()}` : " directly"}. ` +
+  "Never say you have noted, forwarded or arranged something, because you cannot. " +
+  "Match the language of the customer's message: an English message gets an English " +
+  "reply, an Urdu-script message gets an Urdu-script reply, and a Roman Urdu message " +
+  "gets a Roman Urdu reply. Keep a warm, friendly tone.";
+
 async function buildContextPrompt(
   retailerId: string,
   alreadyGreeted = false,
 ): Promise<string> {
-  const suffix =
-    (alreadyGreeted ? NO_REGREET_INSTRUCTION : "") + NO_FAKE_ORDER_INSTRUCTION;
   const profile = await prisma.retailerProfile.findUnique({
     where: { retailer_id: retailerId },
   });
+  const suffix =
+    noInventedFactsInstruction(profile?.phone_number) +
+    (alreadyGreeted ? NO_REGREET_INSTRUCTION : "") +
+    NO_FAKE_ORDER_INSTRUCTION;
   if (!profile) {
     return (
       "You are the AI ordering assistant for a retail shop in Pakistan." + suffix
@@ -153,19 +169,33 @@ async function buildContextPrompt(
  * so the normal KB→intent→LLM flow still runs. Keywords cover English + common
  * Roman-Urdu phrasings; kept specific so they don't hijack order messages.
  */
+// "Mera order kab tak aaye ga?" / "Where is my order?" ask about the customer's own
+// order, but share words ("kab tak", "where is") with questions about the shop, so they
+// used to be answered with its opening hours or city.
+const ABOUT_AN_ORDER =
+  /\b(my|mera|meri|mere|hamara|hamari)\s+(\w+\s+)?(order|orders|parcel|delivery|saman|samaan|package)\b|\b(order|parcel|delivery|saman|samaan|package)\b.*\b(arrive|reach|come|coming|aa?y?e\s?ga|aa?y?e\s?gi|aayega|ayega|aayegi|ayegi|mile\s?ga|milega|mile\s?gi|milegi|poh?a?nche?\s?ga|pahunche\s?ga|pohnchega|pohanchega|pahunchega)\b/;
+const ABOUT_OPENING =
+  /\b(open|opens|opening|close|closes|closing|timing|timings|hours|khul\w*|khol\w*|band)\b/;
+
+export function isOwnOrderQuestion(text: string): boolean {
+  const low = text.toLowerCase();
+  return ABOUT_AN_ORDER.test(low) && !ABOUT_OPENING.test(low);
+}
+
 export async function answerShopInfo(
   retailerId: string,
   text: string,
 ): Promise<string | null> {
   const low = ` ${text.toLowerCase()} `;
   const has = (ws: string[]) => ws.some((w) => low.includes(w));
+  const ownOrder = isOwnOrderQuestion(text);
 
-  const asksHours = has([
+  const asksHours = !ownOrder && has([
     "hour", "open", "close", "timing", "khula", "khuli", "khol",
     "band ho", "kab tak", "kab tk", "kitne baje", "baje tak", "kya time",
     "what time",
   ]);
-  const asksLocation = has([
+  const asksLocation = !ownOrder && has([
     "where are you", "where is", "location", "address", "located",
     "kahan ho", "kaha ho", "kahan hai", "kahan par", "aap kahan", "pata kya",
   ]);

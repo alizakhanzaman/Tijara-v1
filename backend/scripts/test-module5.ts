@@ -24,6 +24,7 @@ async function main() {
   // --- Local AI stub: counts calls, echoes a canned reply. Must be up and
   // AI_SERVICE_URL set BEFORE importing anything that reads env (prisma/agent).
   let aiCalls = 0;
+  let lastContext = "";
   const stub = http.createServer((req, res) => {
     if (req.method === "POST" && req.url === "/generate-reply") {
       aiCalls += 1;
@@ -33,6 +34,7 @@ async function main() {
         let message = "";
         try {
           message = JSON.parse(body).message ?? "";
+          lastContext = JSON.parse(body).context ?? "";
         } catch {
           message = "";
         }
@@ -182,6 +184,7 @@ async function main() {
     check("outcome source is AI_AGENT", t2.outcome.source === "AI_AGENT");
     check("AI service WAS called exactly once", aiCalls === aiBefore2 + 1, `delta=${aiCalls - aiBefore2}`);
     check("agent reply came from AI stub", t2Agent?.message_content === `AI_STUB_REPLY::${noMatchText}`);
+    check("reply prompt forbids inventing shop facts (delivery, payment, returns)", /ALL you know about this shop/.test(lastContext) && /do NOT say yes or no/.test(lastContext));
     check("agent reply source = AI_AGENT", t2Agent?.source === "AI_AGENT");
 
     // --- Test 3: session reuse -------------------------------------------
