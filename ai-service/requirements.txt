@@ -1,0 +1,10 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+google-genai>=1.0
+python-dotenv>=1.0
+pydantic>=2.7
+# Module 5 Phase C — two-tier product matching (tier-2 semantic).
+# Multilingual embeddings (EN/Urdu/Roman-Urdu) + on-disk per-retailer FAISS index.
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+numpy>=1.26
