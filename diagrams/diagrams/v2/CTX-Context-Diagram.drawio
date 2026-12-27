@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net" agent="Tijara diagram generator">
+  <diagram id="page1" name="Context Diagram">
+    <mxGraphModel dx="1445" dy="857" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1370" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n1" parent="1" style="text;html=1;align=center;fontSize=22;fontStyle=1;strokeWidth=2;" value="&lt;u&gt;Context Diagram (Level-0 DFD): Tijara System&lt;/u&gt;" vertex="1">
+          <mxGeometry height="36" width="900" x="275" y="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="SYS" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=13;fontColor=#FFFFFF;fillColor=#008A00;strokeColor=#005700;strokeWidth=2;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;&lt;i style=&quot;&quot;&gt;Tijara System&lt;/i&gt;&lt;br&gt;(Multi-Tenant AI-Powered&lt;br&gt;Retail Platform)&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="190" width="190" x="615" y="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="ADM" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#0050EF;strokeColor=#001DBC;strokeWidth=2;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Administrator&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="150" x="95" y="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="RET" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#0050EF;strokeColor=#001DBC;strokeWidth=2;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Retailer&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="150" x="25" y="395" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUS" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#0050EF;strokeColor=#001DBC;strokeWidth=2;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Customer&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="150" x="95" y="680" as="geometry"/>
+        </mxCell>
+        <mxCell id="EML" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#008A00;strokeColor=#005700;strokeWidth=2;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Email Service&lt;br&gt;(Gmail SMTP, SendGrid fallback)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="610" y="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="CLD" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#008A00;strokeColor=#005700;strokeWidth=2;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Cloud Storage&lt;br&gt;(Cloudinary)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="170" x="1155" y="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="GEM" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Google Gemini&lt;br&gt;API&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="170" x="1155" y="395" as="geometry"/>
+        </mxCell>
+        <mxCell id="WA" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#008A00;strokeColor=#005700;strokeWidth=2;" value="&lt;font style=&quot;font-size: 17px;&quot;&gt;WhatsApp&lt;br&gt;Cloud API&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="614" y="680" as="geometry"/>
+        </mxCell>
+        <mxCell id="IG" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#008A00;strokeColor=#005700;strokeWidth=2;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Instagram Messaging&lt;br&gt;(Meta Messenger&lt;br&gt;Platform)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="190" x="1155" y="660" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" edge="1" parent="1" source="ADM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;entryX=0.15;entryY=0.15;" target="SYS" value="Login, KB entries, approve / reject /&lt;br&gt;suspend / reinstate">
+          <mxGeometry relative="1" x="-0.081" as="geometry">
+            <mxPoint as="offset"/>
+            <Array as="points">
+              <mxPoint x="595" y="168"/>
+              <mxPoint x="595" y="357.8"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n3" edge="1" parent="1" source="SYS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0.05;exitY=0.3;entryX=1;entryY=0.75;" target="ADM" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Retailer list, platform statistics&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.0184" as="geometry">
+            <mxPoint as="offset"/>
+            <Array as="points">
+              <mxPoint x="623.3" y="370"/>
+              <mxPoint x="430" y="370"/>
+              <mxPoint x="430" y="195"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n4" edge="1" parent="1" source="RET" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;entryX=0;entryY=0.4;" target="SYS" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Sign-up, profile, products, vendors, manual orders,&lt;br&gt;channel credentials, agent settings, marketing requests&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.0015" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n5" edge="1" parent="1" source="SYS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.62;entryX=1;entryY=0.8;" target="RET" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Dashboards, notifications, orders &amp;amp; chats,&lt;br&gt;AI recommendations, forecasts&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n6" edge="1" parent="1" source="SYS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=0.05;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="EML" value="OTP codes,&lt;br&gt;account emails">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n7" edge="1" parent="1" source="EML" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0.3;entryY=0.05;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="SYS" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Delivery&lt;br&gt;status&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1031" as="geometry">
+            <mxPoint as="offset"/>
+            <mxPoint x="671.23" y="150" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n8" edge="1" parent="1" source="SYS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0.85;exitY=0.15;entryX=0;entryY=0.35;" target="CLD" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Images and catalogue PDF to store&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0011" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n9" edge="1" parent="1" source="CLD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.75;entryX=0.95;entryY=0.3;" target="SYS" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Stored file URLs / bytes&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.001" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="195"/>
+              <mxPoint x="845" y="386.2"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n10" edge="1" parent="1" source="SYS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.4;entryX=0;entryY=0.3;" target="GEM" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Prompts (message + context + catalogue), images&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n11" edge="1" parent="1" source="GEM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.75;entryX=1;entryY=0.6;" target="SYS" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Intent &amp;amp; entities, replies, captions, justifications&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n12" edge="1" parent="1" source="CUS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" target="WA" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Text / image order messages&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n13" edge="1" parent="1" source="WA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" target="CUS" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Draft orders, confirmations, catalogue&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n14" edge="1" parent="1" source="WA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0.3;entryY=0.95;exitX=0.291;exitY=0.022;exitDx=0;exitDy=0;exitPerimeter=0;" target="SYS" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Signed webhooks&lt;br&gt;(inbound messages)&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.1023" y="5" as="geometry">
+            <mxPoint as="offset"/>
+            <mxPoint x="671.23" y="670" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n15" edge="1" parent="1" source="SYS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=0.95;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="WA" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Agent replies,&lt;br&gt;documents&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.4505" y="3" as="geometry">
+            <mxPoint as="offset"/>
+            <mxPoint x="748.8" y="670" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n16" edge="1" parent="1" source="SYS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0.85;exitY=0.85;entryX=0;entryY=0.4;" target="IG" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Agent replies&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2002" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n17" edge="1" parent="1" source="IG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=0;entryX=1;entryY=0.7;" target="SYS" value="Signed webhooks&lt;br&gt;(inbound DMs)">
+          <mxGeometry relative="1" x="-0.4785" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n18" edge="1" parent="1" source="CUS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0.3;exitY=1;entryX=0.3;entryY=1;" target="IG" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;DM order messages&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="800"/>
+              <mxPoint x="1212" y="800"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n19" edge="1" parent="1" source="IG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=classic;strokeWidth=2;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=1;entryX=0.7;entryY=1;" target="CUS" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Draft orders, replies&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1288" y="830"/>
+              <mxPoint x="200" y="830"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net" agent="Tijara diagram generator" version="24.0.0" pages="1">
+  <diagram id="page1" name="Bundle state">
+<mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="560" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="n1" value="State Diagram – Product Bundle" style="text;html=1;align=left;fontSize=22;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="20" y="8" width="1300" height="30" as="geometry"/></mxCell>
+    <mxCell id="bi1" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;fontSize=14;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="30" y="185" width="20" height="20" as="geometry"/></mxCell>
+    <mxCell id="bi2" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;fontSize=14;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="655.0" y="60" width="20" height="20" as="geometry"/></mxCell>
+    <mxCell id="bP" value="&lt;b&gt;PENDING REVIEW&lt;/b&gt;&lt;br&gt;AI-suggested,&lt;br&gt;is_active = false" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fontSize=15;fontFamily=Helvetica;fillColor=#DAE8FC;strokeColor=#6C8EBF;rounded=1;arcSize=25;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="210.0" y="155" width="190" height="80" as="geometry"/></mxCell>
+    <mxCell id="bA" value="&lt;b&gt;ACTIVE&lt;/b&gt;&lt;br&gt;offered to customers" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fontSize=15;fontFamily=Helvetica;fillColor=#D5E8D4;strokeColor=#82B366;rounded=1;arcSize=25;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="570.0" y="160" width="190" height="70" as="geometry"/></mxCell>
+    <mxCell id="bX" value="&lt;b&gt;INACTIVE&lt;/b&gt;&lt;br&gt;deactivated,&lt;br&gt;history kept" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fontSize=15;fontFamily=Helvetica;fillColor=#F5F5F5;strokeColor=#666666;rounded=1;arcSize=25;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1040.0" y="155" width="190" height="80" as="geometry"/></mxCell>
+    <mxCell id="bf" value="" style="shape=endState;html=1;fillColor=#000000;strokeColor=#000000;fontSize=14;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="295.0" y="420" width="20" height="20" as="geometry"/></mxCell>
+    <mxCell id="n2" value="deleted" style="text;html=1;align=left;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="325.0" y="420" width="80" height="20" as="geometry"/></mxCell>
+    <mxCell id="n3" value="AI suggests&lt;br&gt;(Apriori)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=14;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;endArrow=classic;strokeWidth=1.8;endSize=9;" edge="1" parent="1" source="bi1" target="bP"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="n4" value="retailer creates&lt;br&gt;manual bundle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=14;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;endArrow=classic;strokeWidth=1.8;endSize=9;" edge="1" parent="1" source="bi2" target="bA"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="n5" value="retailer approves&lt;br&gt;(POST /:id/approve)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=14;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;endArrow=classic;strokeWidth=1.8;endSize=9;" edge="1" parent="1" source="bP" target="bA"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="n6" value="retailer rejects&lt;br&gt;(hard delete)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=14;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;endArrow=classic;strokeWidth=1.8;endSize=9;" edge="1" parent="1" source="bP" target="bf"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="n7" value="deactivate&lt;br&gt;(DELETE /:id, soft)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=14;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;endArrow=classic;exitX=1;exitY=0.3;entryX=0;entryY=0.3;strokeWidth=1.8;endSize=9;" edge="1" parent="1" source="bA" target="bX"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="n8" value="reactivate&lt;br&gt;(POST /:id/reactivate)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=14;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;endArrow=classic;exitX=0;exitY=0.75;entryX=1;entryY=0.75;strokeWidth=1.8;endSize=9;" edge="1" parent="1" source="bX" target="bA"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="n9" value="edit price&lt;br&gt;or items" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=14;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;endArrow=classic;exitX=0.75;exitY=1;entryX=0.25;entryY=1;strokeWidth=1.8;endSize=9;" edge="1" parent="1" source="bA" target="bA"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="712.0" y="290"/><mxPoint x="617.0" y="290"/></Array></mxGeometry></mxCell>
+    </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>
