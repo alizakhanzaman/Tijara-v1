@@ -1,0 +1,38 @@
+HOW TO RUN - TIJARA MODULES 1-5 EDITION
+This repository contains Modules 1-5 of Tijara.
+
+Database:  tijara_m1_m5   (MySQL must be running)
+Ports:     backend 4000, AI service 8001
+
+1) AI SERVICE - first terminal, leave it running
+    cd ai-service
+    .\.venv\Scripts\python.exe -m uvicorn main:app --port 8001
+
+2) BACKEND - second terminal, leave it running
+    cd backend
+    npm run dev
+
+3) NGROK - third terminal, only for live WhatsApp/Instagram chats
+    ngrok http 4000
+   If the ngrok address is new, update the callback URL for both channels in
+   the Meta app: <address>/webhooks/whatsapp and <address>/webhooks/instagram
+
+4) PHONE APP - phone on USB with USB debugging allowed
+    adb reverse tcp:4000 tcp:4000
+    cd mobile
+    flutter run --dart-define=API_BASE_URL=http://localhost:4000
+   It installs as "Tijara M1-M5".
+
+
+ADMIN CONSOLE
+    http://localhost:4000/console/
+
+CHECK THAT IT IS UP
+    http://localhost:4000/health
+    http://127.0.0.1:8001/health
+
+IF THE AGENT DOES NOT REPLY
+- Is ngrok running, and is its address the one saved in Meta?
+- Is the AI service on port 8001?
+- Is another backend holding port 4000?
+- Has the Gemini daily quota run out? Clear orders and yes/no still work.

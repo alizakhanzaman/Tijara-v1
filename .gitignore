@@ -1,0 +1,44 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Environment files
+.env
+.env.local
+*.env
+
+# Prisma generated client
+generated/
+
+# Module 7 — generated marketing images (retailer uploads, not source)
+backend/uploads/
+
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugin-dependencies
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database dumps
+*.dump
+*.sql
+!backend/prisma/migrations/**/*.sql
+
+# Kotlin build session files
+.kotlin/
+
+# Word lock files
+~$*
