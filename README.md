@@ -1,4 +1,4 @@
-# Tijara — Modules 1–5 edition
+# Tijara version 1
 
 Multi-tenant, AI-powered retail management for small retailers in Pakistan. Customers order on WhatsApp or Instagram in English, Urdu or Roman Urdu; the AI agent understands the message, checks stock, drafts the order, and confirms it.
 
