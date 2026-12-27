@@ -63,7 +63,7 @@ interface Ts4 { replies: { id: string; lang: Lang; text: string; expected: strin
 
 interface PredItem { product_mention: string; quantity: number; unit?: string }
 interface Pred { intent: string; items: PredItem[]; error?: string }
-interface Checkpoint { model: string | null; ts1: Record<string, Pred>; ts4: Record<string, Pred>; keywords: Record<string, string[]>; translations?: Record<string, string> }
+interface Checkpoint { model: string | null; ts1: Record<string, Pred>; ts4: Record<string, Pred>; keywords: Record<string, string[]>; translations?: Record<string, string>; choices?: Record<string, { choice: number; confidence: "high" | "low" }> }
 
 // ---------------------------------------------------------------------------
 // Paced, retrying Gemini calls (full error bodies so daily vs per-minute quota
@@ -114,7 +114,7 @@ const FILLER = new Set(["of", "the", "for", "a", "an", "ki", "ka", "ke", "kay", 
 
 async function main() {
   const { prisma } = await import("../src/lib/prisma.ts");
-  const { matchMention, rebuildIndexForRetailer, semanticSearch, setMentionTranslator } = await import("../src/modules/agent/matching.service.ts");
+  const { matchMention, rebuildIndexForRetailer, semanticSearch, setMentionTranslator, setProductChooser, decideByScore, decideByChoice } = await import("../src/modules/agent/matching.service.ts");
   const { normalizeText, fuzzyWordMatch } = await import("../src/modules/knowledge/knowledge.matching.ts");
   const { enrichUnitsFromText } = await import("../src/modules/agent/units.ts");
   const { env } = await import("../src/config/env.ts");
@@ -202,6 +202,22 @@ async function main() {
       throw err;
     }
   });
+  // P-8 choices: same paced wrapper, keyed by the mention and the list it saw.
+  cp.choices ??= {};
+  setProductChooser(async (mention, candidates) => {
+    const key = `${mention.trim()} :: ${candidates.map((c) => c.product_name).join("|")}`;
+    const hit = cp.choices![key];
+    if (hit) return hit;
+    try {
+      const r = await gemini<{ choice: number; confidence: "high" | "low" }>(`choose "${mention}"`, "/choose-product", { mention, candidates });
+      cp.choices![key] = { choice: r.choice, confidence: r.confidence };
+      saveCp();
+      return cp.choices![key]!;
+    } catch (err) {
+      if (err instanceof QuotaStop) translatorStop = err;
+      throw err;
+    }
+  });
   const checkTranslator = () => { if (translatorStop) throw translatorStop; };
 
   const rows: { nf: string; metric: string; byLang: Record<Lang, string>; overall: string; target: string; pass: boolean | null; note?: string }[] = [];
@@ -220,7 +236,7 @@ async function main() {
 
   try {
     // ============== Catalogue seed (TS-2 / TS-3) + keywords =================
-    if (run("ts2") || run("ts3")) {
+    if (run("ts2") || run("ts3") || run("choice") || run("heldout")) {
       console.log("\n[setup] seeding the 40-product TS-2 catalogue into a throwaway retailer");
       const ts2 = readJson<Ts2>("ts2-catalogue-matching.json");
       for (const c of ts2.catalogue) {
@@ -294,6 +310,43 @@ async function main() {
       const contaminated = out.filter((o) => o.tier1_would_match);
       if (contaminated.length) console.log(`   note: ${contaminated.length}/${out.length} queries would also be caught by tier-1 keywords: ${contaminated.map((c) => c.id).join(", ")}`);
       details.ts3 = out;
+    }
+
+    // ============== TS-3 / TS-3B: score rule vs Gemini's choice (P-8) ===============
+    for (const [flag, file] of [["choice", "ts3-semantic.json"], ["heldout", "ts3b-heldout.json"]] as const) {
+      if (!run(flag)) continue;
+      console.log(`\n[${file}] score rule vs Gemini's choice`);
+      const out: Record<string, any>[] = [];
+      for (const q of readJson<Ts3>(file).queries) {
+        const r = await semanticSearch(R, q.query, 10);
+        checkTranslator();
+        const s = decideByScore(r);
+        const c = await decideByChoice(R, q.query, r);
+        checkTranslator();
+        const key = (id: string | null) => (id ? idToKey.get(id) ?? "?" : "none");
+        out.push({
+          ...q, english: r.english, listed: r.candidates.some((x) => idToKey.get(x.product_id) === q.expected), n: r.candidates.length,
+          score: { status: s.status, got: key(s.product_id), v: s.score }, choice: { status: c.status, got: key(c.product_id), by: c.decided_by },
+        });
+      }
+      for (const how of ["score", "choice"] as const) {
+        const f = (l?: Lang) => {
+          const xs = out.filter((o) => !l || o.lang === l), known = xs.filter((o) => o.expected !== "none"), other = xs.filter((o) => o.expected === "none");
+          const acc = xs.filter((o) => o[how].status === "matched"), ok = acc.filter((o) => o[how].got === o.expected).length;
+          const found = known.filter((o) => o[how].status !== "none" && o[how].got === o.expected).length;
+          return `accepted correct ${ok}/${acc.length} (${fmtPct(pct(ok, acc.length))}), found ${found}/${known.length} (${fmtPct(pct(found, known.length))})` +
+            (other.length ? `, not sold: accepted ${other.filter((o) => o[how].status === "matched").length}, suggested ${other.filter((o) => o[how].status === "clarify").length} of ${other.length}` : "");
+        };
+        console.log(`  ${how.toUpperCase()} overall: ${f()}`);
+        for (const l of LANGS) console.log(`     ${LANG_NAME[l]}: ${f(l)}`);
+      }
+      const sold = out.filter((o) => o.expected !== "none");
+      console.log(`  right product was in the list given to Gemini: ${sold.filter((o) => o.listed).length}/${sold.length}; decided by AI: ${out.filter((o) => o.choice.by === "ai").length}/${out.length}`);
+      for (const o of out.filter((o) => (o.expected === "none" ? o.choice.status !== "none" : o.choice.status === "none" || o.choice.got !== o.expected))) {
+        console.log(`   ✗ ${o.id} "${o.query}" [en: ${o.english}] expected ${o.expected} → ${o.choice.status} ${o.choice.got}${o.listed || o.expected === "none" ? "" : " (not in list)"}`);
+      }
+      details[flag] = out;
+      fs.writeFileSync(path.join(RESULTS, `choice-${flag}.json`), JSON.stringify(out, null, 1));
     }
 
     // ======================= TS-4 reply classification (Gemini) =============

@@ -76,6 +76,9 @@ export const env = {
   // Starting values for paraphrase-multilingual-MiniLM; tune against the real catalog.
   MATCH_ACCEPT_THRESHOLD: Number(process.env.MATCH_ACCEPT_THRESHOLD ?? 0.55),
   MATCH_CLARIFY_THRESHOLD: Number(process.env.MATCH_CLARIFY_THRESHOLD ?? 0.4),
+  // On a tier-2 lookup, let Gemini choose among the closest products (P-8) instead
+  // of deciding on the score alone. Off by default; the score decides if it fails.
+  MATCH_AI_CHOICE: /^(1|true|yes)$/i.test(process.env.MATCH_AI_CHOICE ?? ""),
 
   // Module 1/5 — KB trigger matching (knowledge.findMatchingEntry). Fraction of a
   // trigger's significant words (typo-tolerant) that must appear in the message

@@ -3,16 +3,16 @@
 **Project:** Tijara · **Prepared:** 21 November 2026 · **Code state:** commit `643b8d4` (branch `redesign/bottle-green`); P-7 added 21 November 2026 (NF-10 fix)
 **Sources:** `ai-service/main.py`, `ai-service/vendors.py`, `backend/src/modules/agent/agent.service.ts`, `backend/src/modules/agent/agent.aiClient.ts`, `backend/src/modules/agent/matching.service.ts`
 
-This file reproduces the **exact** prompt text sent to Gemini for the seven Module 1–5 AI calls. Values inserted at run time are shown as `{placeholders}`. Line breaks are shown where the code inserts `\n`; everything else is one continuous line in the code.
+This file reproduces the **exact** prompt text sent to Gemini for the eight Module 1–5 AI calls. Values inserted at run time are shown as `{placeholders}`. Line breaks are shown where the code inserts `\n`; everything else is one continuous line in the code.
 
-## Common to all seven calls
+## Common to all eight calls
 
 | Item | Value |
 |---|---|
 | SDK | `google-genai` (`client.models.generate_content`) |
 | Text model | `GEMINI_MODEL` env var, code default `DEFAULT_MODEL = "gemini-3.5-flash-lite"` (pinned version, not a `-latest` alias; SRS OE-6 / CON-4) |
 | Vision model (P-5 only) | `VISION_MODEL` env var, falling back to `GEMINI_MODEL`, then `DEFAULT_MODEL`. Both are set to `gemini-3.5-flash-lite` in `ai-service/.env` |
-| JSON mode | P-1, P-2, P-3, P-5, P-6, P-7 call Gemini with `GenerateContentConfig(response_mime_type="application/json")` via `_gemini_json` / `_gemini_json_image`. No `response_schema` is set on any call: the JSON shape is specified in the prompt text and validated in code after parsing. P-4 is plain text (no JSON mode). |
+| JSON mode | P-1, P-2, P-3, P-5, P-6, P-7, P-8 call Gemini with `GenerateContentConfig(response_mime_type="application/json")` via `_gemini_json` / `_gemini_json_image`. No `response_schema` is set on any call: the JSON shape is specified in the prompt text and validated in code after parsing. P-4 is plain text (no JSON mode). |
 | Errors | Gemini/network failure → HTTP 502 `"Gemini request failed: …"`; non-JSON or non-object reply → 502; missing `GEMINI_API_KEY` → 503 |
 | Stub mode | With `AI_STUB_MODE=true` none of these prompts is sent; each endpoint returns a deterministic rule-based answer of the same shape (for offline tests). |
 
@@ -27,6 +27,7 @@ Summary:
 | P-5 | `POST /extract-order-from-image` | `VISION_MODEL` → `GEMINI_MODEL` | Yes | `intent`, `items[]` {`product_mention`, `quantity`, `unit`, `attribute_terms`} | same shape as P-2 |
 | P-6 | `POST /recommend-vendor` | `GEMINI_MODEL` | Yes | `justification` | `justification` (string), `model` (string) |
 | P-7 | `POST /translate-mention` | `GEMINI_MODEL` | Yes | `english` | `english` (string), `model` (string) |
+| P-8 | `POST /choose-product` | `GEMINI_MODEL` | Yes | `choice`, `confidence` | `choice` (int, 0 = none), `confidence` (`high`/`low`), `model` (string) |
 
 ---
 
@@ -279,3 +280,31 @@ Mention: {mention}
 **Post-processing:** `english` is converted to a string and trimmed (missing → `""`; the backend then skips the second search).
 
 **Endpoint response:** `{"english": string, "model": string}`. Under `AI_STUB_MODE` the prompt is not sent; the endpoint returns the mention unchanged with `model: "stub"`, so only the original-text search runs.
+
+---
+
+## P-8 — Choosing the product from the closest matches (`POST /choose-product`)
+
+**Added:** 27 December 2026, for NF-10 (FR-42). **Purpose:** the embedding model finds products in the right area but confuses neighbours (wheat flour and gram flour, butter and ghee). Gemini picks the one the customer means, or none.
+
+**When it is called:** only when `MATCH_AI_CHOICE=true` (off by default) **and** tier-1 keyword matching found nothing. `decideByChoice()` in `matching.service.ts` sends the active products found by the two P-7 searches (up to 10 from each, so at most 20), all from this retailer's own catalogue. `high` → the product is matched; `low` → "did you mean X?"; `0` → not found. On any failure (quota, 503, invalid answer, stub mode) the 0.55 / 0.40 score thresholds decide, as before.
+
+**Request fields:** `mention`, `candidates[]` {`product_name`, `category`, `description`}.
+**Model:** `GEMINI_MODEL` (`gemini-3.5-flash-lite`) · **JSON mode:** yes (`_gemini_json`) · **Response schema:** none (shape in prompt). Prompt constant: `CHOOSE_PRODUCT_PROMPT` in `main.py`.
+
+**Prompt (exact):**
+
+```text
+You help at a small Pakistani shop. A customer asked for a product in words the shop's search did not recognise. The words may be English, Urdu script or Roman Urdu, may be misspelled, and may describe the product or its use instead of naming it.
+Below are the closest products from the shop's catalogue. Decide which ONE the customer means, using everyday knowledge of how products are named and used in Pakistan.
+Rules:
+- Being similar or in the same category is not enough: the product must be what the customer asked for.
+- If the shop does not have it in this list, answer 0.
+- confidence is "high" only if a shopkeeper would hand this product over without asking; if another product in the list fits almost as well, or you are unsure, pick the likeliest and use "low".
+Return JSON only: {"choice": <number, or 0>, "confidence": "high" or "low"}
+Customer's words: {mention as a JSON string}
+Products:
+{number}. {product_name} | {category} | {description, first 160 characters}
+```
+
+**Post-processing:** a `choice` that is not a number from 0 to the list length → 502; any `confidence` other than `high` is read as `low`.

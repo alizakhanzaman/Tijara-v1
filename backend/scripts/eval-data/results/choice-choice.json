@@ -1,0 +1,1142 @@
+[
+ {
+  "id": "en-01",
+  "lang": "en",
+  "query": "long grain rice for biryani",
+  "expected": "G01",
+  "english": "Long grain biryani rice",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "G01",
+   "v": 0.7430090308189392
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G01",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-02",
+  "lang": "en",
+  "query": "flour for making rotis",
+  "expected": "G03",
+  "english": "Roti flour",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "matched",
+   "got": "G22",
+   "v": 0.584540843963623
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G03",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-03",
+  "lang": "en",
+  "query": "oil for frying",
+  "expected": "G04",
+  "english": "frying oil",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "G04",
+   "v": 0.641904354095459
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G04",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-04",
+  "lang": "en",
+  "query": "clarified butter",
+  "expected": "G05",
+  "english": "clarified butter",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "G16",
+   "v": 0.6889262199401855
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G05",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-05",
+  "lang": "en",
+  "query": "split bengal gram lentils",
+  "expected": "G06",
+  "english": "split bengal gram lentils",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "G06",
+   "v": 0.6203705072402954
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G06",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-06",
+  "lang": "en",
+  "query": "red lentils",
+  "expected": "G07",
+  "english": "red lentils",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "clarify",
+   "got": "G07",
+   "v": 0.5100646615028381
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G07",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-07",
+  "lang": "en",
+  "query": "spicy red powder for curry",
+  "expected": "G09",
+  "english": "spicy red curry powder",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "G09",
+   "v": 0.5538423657417297
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G09",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-08",
+  "lang": "en",
+  "query": "the yellow spice for cooking",
+  "expected": "G10",
+  "english": "yellow cooking spice",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "clarify",
+   "got": "G04",
+   "v": 0.4976207911968231
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G10",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-09",
+  "lang": "en",
+  "query": "loose leaf tea",
+  "expected": "G12",
+  "english": "Loose leaf tea",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "G12",
+   "v": 0.6627267003059387
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G12",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-10",
+  "lang": "en",
+  "query": "a carton of fresh milk",
+  "expected": "G13",
+  "english": "fresh milk",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "matched",
+   "got": "G13",
+   "v": 0.6435692310333252
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G13",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-11",
+  "lang": "en",
+  "query": "a tray of eggs",
+  "expected": "G14",
+  "english": "tray of eggs",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "G14",
+   "v": 0.6811287999153137
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G14",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-12",
+  "lang": "en",
+  "query": "sliced loaf for sandwiches",
+  "expected": "G15",
+  "english": "sandwich sliced loaf",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "G15",
+   "v": 0.6098887920379639
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G15",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-13",
+  "lang": "en",
+  "query": "curd",
+  "expected": "G17",
+  "english": "Curd",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "none",
+   "got": "G07",
+   "v": 0.3051696717739105
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G17",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-14",
+  "lang": "en",
+  "query": "chickpea flour for pakoras",
+  "expected": "G22",
+  "english": "Chickpea flour for pakoras",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "G22",
+   "v": 0.6926738023757935
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G22",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-15",
+  "lang": "en",
+  "query": "thin noodles for a sweet dish",
+  "expected": "G24",
+  "english": "thin noodles for sweet dish",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "G24",
+   "v": 0.6183117628097534
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G24",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-16",
+  "lang": "en",
+  "query": "laundry detergent",
+  "expected": "G26",
+  "english": "laundry detergent",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "G26",
+   "v": 0.6704897880554199
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G26",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-17",
+  "lang": "en",
+  "query": "traditional suit for men",
+  "expected": "C01",
+  "english": "traditional suit for men",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "C08",
+   "v": 0.570793628692627
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C01",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-18",
+  "lang": "en",
+  "query": "sandals from peshawar",
+  "expected": "C06",
+  "english": "Peshawari sandals",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "C07",
+   "v": 0.6228042840957642
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C06",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-19",
+  "lang": "en",
+  "query": "sleeveless jacket to wear over a kurta",
+  "expected": "C08",
+  "english": "Sleeveless jacket for kurta",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "C08",
+   "v": 0.6651602983474731
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C08",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-20",
+  "lang": "en",
+  "query": "warm wrap for winter",
+  "expected": "C09",
+  "english": "warm winter wrap",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "clarify",
+   "got": "C09",
+   "v": 0.4549568295478821
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C09",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-01",
+  "lang": "ur",
+  "query": "بریانی کے لمبے چاول",
+  "expected": "G01",
+  "english": "Long Biryani Rice",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "G01",
+   "v": 0.7113209366798401
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G01",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-02",
+  "lang": "ur",
+  "query": "روٹی بنانے کا آٹا",
+  "expected": "G03",
+  "english": "Roti flour",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "matched",
+   "got": "G22",
+   "v": 0.584540843963623
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G03",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-03",
+  "lang": "ur",
+  "query": "تلنے والا تیل",
+  "expected": "G04",
+  "english": "Cooking oil",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "matched",
+   "got": "G04",
+   "v": 0.677507221698761
+  },
+  "choice": {
+   "status": "clarify",
+   "got": "G04",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-04",
+  "lang": "ur",
+  "query": "خالص گھی",
+  "expected": "G05",
+  "english": "Pure Ghee",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "clarify",
+   "got": "G05",
+   "v": 0.5195896625518799
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G05",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-05",
+  "lang": "ur",
+  "query": "پیلی دال",
+  "expected": "G08",
+  "english": "Yellow Lentils",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "clarify",
+   "got": "G08",
+   "v": 0.5177075266838074
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G08",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-06",
+  "lang": "ur",
+  "query": "لال دال",
+  "expected": "G07",
+  "english": "Red lentils",
+  "listed": true,
+  "n": 16,
+  "score": {
+   "status": "clarify",
+   "got": "G07",
+   "v": 0.5109720230102539
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G07",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-07",
+  "lang": "ur",
+  "query": "سالن والی مرچ",
+  "expected": "G09",
+  "english": "Curry Chili",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "clarify",
+   "got": "G24",
+   "v": 0.42001497745513916
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G09",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-08",
+  "lang": "ur",
+  "query": "پیلا مسالہ",
+  "expected": "G10",
+  "english": "Yellow spice",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "clarify",
+   "got": "G04",
+   "v": 0.4010820984840393
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G10",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-09",
+  "lang": "ur",
+  "query": "چائے کی پتی کا ڈبہ",
+  "expected": "G12",
+  "english": "Tea leaves box",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "G12",
+   "v": 0.6311070919036865
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G12",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-10",
+  "lang": "ur",
+  "query": "تازہ دودھ کا پیکٹ",
+  "expected": "G13",
+  "english": "Fresh Milk Packet",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "G13",
+   "v": 0.6685893535614014
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G13",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-11",
+  "lang": "ur",
+  "query": "انڈوں کی ٹرے",
+  "expected": "G14",
+  "english": "Egg tray",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "matched",
+   "got": "G14",
+   "v": 0.6518435478210449
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G14",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-12",
+  "lang": "ur",
+  "query": "سینڈوچ والی روٹی",
+  "expected": "G15",
+  "english": "Sandwich Bread",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "G15",
+   "v": 0.6211450695991516
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G15",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-13",
+  "lang": "ur",
+  "query": "پکوڑوں کا آٹا",
+  "expected": "G22",
+  "english": "Pakora flour",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "matched",
+   "got": "G22",
+   "v": 0.5708471536636353
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G22",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-14",
+  "lang": "ur",
+  "query": "میٹھی سویاں",
+  "expected": "G24",
+  "english": "Sweet Vermicelli",
+  "listed": true,
+  "n": 17,
+  "score": {
+   "status": "matched",
+   "got": "G24",
+   "v": 0.6879479885101318
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G24",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-15",
+  "lang": "ur",
+  "query": "کپڑے دھونے والا",
+  "expected": "G26",
+  "english": "Washing powder",
+  "listed": true,
+  "n": 16,
+  "score": {
+   "status": "matched",
+   "got": "G26",
+   "v": 0.7572749257087708
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G26",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-16",
+  "lang": "ur",
+  "query": "برتن دھونے والا",
+  "expected": "G27",
+  "english": "Dish washing liquid",
+  "listed": true,
+  "n": 15,
+  "score": {
+   "status": "matched",
+   "got": "G27",
+   "v": 0.6710207462310791
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G27",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-17",
+  "lang": "ur",
+  "query": "مردانہ سوٹ",
+  "expected": "C01",
+  "english": "Mens Suit",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "clarify",
+   "got": "C08",
+   "v": 0.5292577743530273
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C01",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-18",
+  "lang": "ur",
+  "query": "گرمیوں کا زنانہ سوٹ",
+  "expected": "C02",
+  "english": "Women's Summer Suit",
+  "listed": true,
+  "n": 15,
+  "score": {
+   "status": "matched",
+   "got": "C02",
+   "v": 0.6438798904418945
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C02",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-19",
+  "lang": "ur",
+  "query": "سر ڈھانپنے والی چنری",
+  "expected": "C03",
+  "english": "Head covering veil",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "none",
+   "got": "C08",
+   "v": 0.31994736194610596
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C03",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-20",
+  "lang": "ur",
+  "query": "سردیوں کی چادر",
+  "expected": "C09",
+  "english": "Winter Shawl",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "C09",
+   "v": 0.6594727635383606
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C09",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-01",
+  "lang": "ru",
+  "query": "biryani wale lambe chawal",
+  "expected": "G01",
+  "english": "Long grain biryani rice",
+  "listed": true,
+  "n": 17,
+  "score": {
+   "status": "matched",
+   "got": "G01",
+   "v": 0.7430090308189392
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G01",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-02",
+  "lang": "ru",
+  "query": "roti banane wala aata",
+  "expected": "G03",
+  "english": "flour for making roti",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "matched",
+   "got": "G22",
+   "v": 0.5587854981422424
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G03",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-03",
+  "lang": "ru",
+  "query": "talne ke liye tel",
+  "expected": "G04",
+  "english": "cooking oil",
+  "listed": true,
+  "n": 20,
+  "score": {
+   "status": "matched",
+   "got": "G04",
+   "v": 0.671453595161438
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G04",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-04",
+  "lang": "ru",
+  "query": "asli ghee",
+  "expected": "G05",
+  "english": "Pure Ghee",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "clarify",
+   "got": "G05",
+   "v": 0.5195896625518799
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G05",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-05",
+  "lang": "ru",
+  "query": "peeli daal",
+  "expected": "G08",
+  "english": "Yellow Lentils",
+  "listed": true,
+  "n": 17,
+  "score": {
+   "status": "clarify",
+   "got": "G08",
+   "v": 0.5177075266838074
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G08",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-06",
+  "lang": "ru",
+  "query": "laal daal",
+  "expected": "G07",
+  "english": "Red lentils",
+  "listed": true,
+  "n": 16,
+  "score": {
+   "status": "clarify",
+   "got": "G06",
+   "v": 0.5264525413513184
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G07",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-07",
+  "lang": "ru",
+  "query": "salan wali mirch",
+  "expected": "G09",
+  "english": "Curry Chili",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "clarify",
+   "got": "G24",
+   "v": 0.42001497745513916
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G09",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-08",
+  "lang": "ru",
+  "query": "peela masala",
+  "expected": "G10",
+  "english": "yellow spice",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "clarify",
+   "got": "G16",
+   "v": 0.45211827754974365
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G10",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-09",
+  "lang": "ru",
+  "query": "chai banane wali patti",
+  "expected": "G12",
+  "english": "tea leaves",
+  "listed": true,
+  "n": 18,
+  "score": {
+   "status": "matched",
+   "got": "G12",
+   "v": 0.6310502290725708
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G12",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-10",
+  "lang": "ru",
+  "query": "taaza doodh ka packet",
+  "expected": "G13",
+  "english": "Fresh Milk Packet",
+  "listed": true,
+  "n": 16,
+  "score": {
+   "status": "matched",
+   "got": "G13",
+   "v": 0.6685893535614014
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G13",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-11",
+  "lang": "ru",
+  "query": "anday ki tray",
+  "expected": "G14",
+  "english": "Egg Tray",
+  "listed": true,
+  "n": 15,
+  "score": {
+   "status": "matched",
+   "got": "G14",
+   "v": 0.607856035232544
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G14",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-12",
+  "lang": "ru",
+  "query": "sandwich wali roti",
+  "expected": "G15",
+  "english": "sandwich bread",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "G15",
+   "v": 0.6486490964889526
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G15",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-13",
+  "lang": "ru",
+  "query": "pakoron wala aata",
+  "expected": "G22",
+  "english": "Pakora flour",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "matched",
+   "got": "G22",
+   "v": 0.5708471536636353
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G22",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-14",
+  "lang": "ru",
+  "query": "meethi sewaiyan",
+  "expected": "G24",
+  "english": "Sweet Vermicelli",
+  "listed": true,
+  "n": 18,
+  "score": {
+   "status": "matched",
+   "got": "G24",
+   "v": 0.6879479885101318
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G24",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-15",
+  "lang": "ru",
+  "query": "kapre dhone wala",
+  "expected": "G26",
+  "english": "Washing powder",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "matched",
+   "got": "G26",
+   "v": 0.7572749257087708
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G26",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-16",
+  "lang": "ru",
+  "query": "bartan dhone wala",
+  "expected": "G27",
+  "english": "Dishwashing liquid",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "matched",
+   "got": "G27",
+   "v": 0.712726354598999
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G27",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-17",
+  "lang": "ru",
+  "query": "gents ka suit",
+  "expected": "C01",
+  "english": "Mens Suit",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "clarify",
+   "got": "C10",
+   "v": 0.5041990876197815
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C01",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-18",
+  "lang": "ru",
+  "query": "garmiyon ka ladies suit",
+  "expected": "C02",
+  "english": "Summer ladies suit",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "C02",
+   "v": 0.6031944751739502
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C02",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-19",
+  "lang": "ru",
+  "query": "sar dhakne wali chunri",
+  "expected": "C03",
+  "english": "head covering scarf",
+  "listed": true,
+  "n": 16,
+  "score": {
+   "status": "matched",
+   "got": "G06",
+   "v": 0.5616596937179565
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C03",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-20",
+  "lang": "ru",
+  "query": "sardiyon ki chaadar",
+  "expected": "C09",
+  "english": "Winter Shawl",
+  "listed": true,
+  "n": 18,
+  "score": {
+   "status": "matched",
+   "got": "C09",
+   "v": 0.6594727635383606
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C09",
+   "by": "ai"
+  }
+ }
+]

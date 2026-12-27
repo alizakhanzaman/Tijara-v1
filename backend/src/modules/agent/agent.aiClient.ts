@@ -201,3 +201,23 @@ export interface TranslateMentionResult {
 export function translateMention(mention: string): Promise<TranslateMentionResult> {
   return postJson<TranslateMentionResult>("/translate-mention", { mention });
 }
+
+export interface ChoiceCandidate {
+  product_name: string;
+  category: string;
+  description: string;
+}
+
+export interface ChooseProductResult {
+  /** 1-based position in the candidates sent; 0 = none of them. */
+  choice: number;
+  confidence: "high" | "low";
+}
+
+/** Which of the closest catalogue products a mention means (P-8, NF-10). */
+export function chooseProduct(
+  mention: string,
+  candidates: ChoiceCandidate[],
+): Promise<ChooseProductResult> {
+  return postJson<ChooseProductResult>("/choose-product", { mention, candidates });
+}

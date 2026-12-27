@@ -2537,6 +2537,770 @@
   "gents ka suit": "Mens Suit",
   "garmiyon ka ladies suit": "Summer ladies suit",
   "sar dhakne wali chunri": "head covering scarf",
-  "sardiyon ki chaadar": "Winter Shawl"
+  "sardiyon ki chaadar": "Winter Shawl",
+  "sweetener for tea": "tea sweetener",
+  "something to make food salty": "salt",
+  "spread for toast": "spread for toast",
+  "vegetable that makes you cry": "onion",
+  "vegetable for making french fries": "French fry potato",
+  "juicy red vegetable for salad": "red tomato",
+  "strong smelling cloves for cooking": "Strong Smelling Cloves",
+  "legumes for making hummus": "chickpeas",
+  "red sauce for fries": "red sauce for fries",
+  "bar for washing hands and body": "Hand and body washing bar",
+  "fancy shirt for men for eid": "Mens Fancy Shirt",
+  "short top for girls": "short top for girls",
+  "flat traditional shoes for ladies": "flat traditional ladies shoes",
+  "traditional outfit for a small boy": "traditional boy outfit",
+  "something to wear inside shoes": "shoe liner",
+  "slim trousers for ladies": "ladies slim trousers",
+  "liquid soap for plates": "Liquid dish soap",
+  "breakfast loaf": "breakfast loaf",
+  "three piece summer dress for women": "womens three piece summer dress",
+  "leather footwear for men": "men leather footwear",
+  "cough syrup": "cough syrup",
+  "phone charger": "Phone charger",
+  "fish fillet": "Fish Fillet",
+  "school bag": "school bag",
+  "چائے میں ڈالنے والی مٹھاس": "Tea sweetener",
+  "کھانا نمکین کرنے والی چیز": "Table salt",
+  "توس پر لگانے والی چیز": "Toast spread",
+  "کاٹنے پر رلانے والی سبزی": "Onion",
+  "چپس بنانے والی سبزی": "vegetable chips maker",
+  "سلاد کی لال سبزی": "Red salad vegetable",
+  "رائتہ بنانے والی چیز": "Raita seasoning",
+  "حلوہ بنانے والی دال": "Halwa dal",
+  "فرائز کے ساتھ والی لال چٹنی": "Red sauce for fries",
+  "نہانے والی ٹکیہ": "Bath soap",
+  "عید کے لیے مردانہ کڑھائی والی قمیض": "Mens Embroidered Shirt",
+  "لڑکیوں کی چھوٹی قمیض": "Girls Small Shirt",
+  "دلہن کی کڑھائی والی جوتی": "Bridal Embroidered Jutti",
+  "بچوں کا سوٹ": "Kids suit",
+  "جوتوں کے اندر پہننے والی چیز": "Shoe insoles",
+  "زنانہ پتلون": "Women trousers",
+  "کرتے کے اوپر پہننے والی جیکٹ": "Wastcoat",
+  "مردانہ چمڑے کے سینڈل": "Mens leather sandals",
+  "ناشتے کے سلائس": "Breakfast slices",
+  "کھچڑی والی دال": "Khichdi lentils",
+  "بخار کی دوا": "Fever medicine",
+  "مرغی کا گوشت": "Chicken meat",
+  "موبائل کا کور": "Mobile cover",
+  "سیب کا رس": "Apple juice",
+  "چھتری": "Umbrella",
+  "chai meethi karne wali cheez": "sugar",
+  "khana namkeen karne wali cheez": "Salt",
+  "toast pe lagane wali cheez": "Spread for toast",
+  "aansu lane wali sabzi": "onion",
+  "fries banane wali sabzi": "Potato",
+  "salad wali laal sabzi": "red salad vegetable",
+  "raita banane ke liye": "Raita Masala",
+  "cholay banane wale": "Chickpeas maker",
+  "burger pe dalne wali laal sauce": "Burger red sauce",
+  "nahane wali tikki": "Soap bar",
+  "mardana karhai wali kameez": "Mens Embroidered Kameez",
+  "larkiyon ka chota top": "Girls short top",
+  "dulhan ki karhai wali jooti": "Bridal Embroidered Jooti",
+  "bachay ka eid ka jora": "Children Eid Outfit",
+  "jooton ke andar pehnne wale": "Socks",
+  "ladies tang trouser": "Ladies Tang Trouser",
+  "kapray saaf karne wala powder": "Washing powder",
+  "tez khushboo wali sabzi tarkay ke liye": "Vegetable for Tadka with Strong Aroma",
+  "halwa banane wali daal": "split yellow peas for halwa",
+  "shadi pe kurtay ke upar pehnne wali jacket": "wedding jacket for kurta",
+  "sar dard ki goli": "Headache pills",
+  "taazi machli": "Fresh Fish",
+  "bachon ke diaper": "Baby Diapers",
+  "thandi cold drink": "Cold drink",
+  "bijli ka bulb": "Electric Bulb"
+ },
+ "choices": {
+  "long grain rice for biryani :: Basmati Rice 5kg|Chana Daal 1kg|Moong Daal 1kg|Wheat Flour (Atta) 10kg|Vermicelli (Sewaiyan) 400g|Gram Flour (Besan) 1kg|Butter 200g|Yogurt (Dahi) 1kg|Desi Ghee 1kg|White Chickpeas (Kabuli Chana) 1kg|Sandwich Bread Large": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "flour for making rotis :: Gram Flour (Besan) 1kg|Wheat Flour (Atta) 10kg|Butter 200g|Desi Ghee 1kg|Sugar 1kg|Sandwich Bread Large|Red Chilli Powder 200g|Turmeric Powder 200g|Eggs (Dozen)|Sunflower Cooking Oil 5L|Moong Daal 1kg|White Chickpeas (Kabuli Chana) 1kg|Vermicelli (Sewaiyan) 400g": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "oil for frying :: Sunflower Cooking Oil 5L|Butter 200g|Turmeric Powder 200g|Gram Flour (Besan) 1kg|Desi Ghee 1kg|Vermicelli (Sewaiyan) 400g|Dishwashing Liquid 500ml|Red Chilli Powder 200g|Wheat Flour (Atta) 10kg|Tomato Ketchup 800g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "clarified butter :: Butter 200g|Desi Ghee 1kg|Sunflower Cooking Oil 5L|Sandwich Bread Large|Sugar 1kg|Gram Flour (Besan) 1kg|Potatoes 1kg|Wheat Flour (Atta) 10kg|Turmeric Powder 200g|Fresh Milk 1L": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "split bengal gram lentils :: Chana Daal 1kg|Moong Daal 1kg|Masoor Daal 1kg|Butter 200g|Gram Flour (Besan) 1kg|Yogurt (Dahi) 1kg|Potatoes 1kg|Desi Ghee 1kg|Basmati Rice 5kg|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "red lentils :: Masoor Daal 1kg|Moong Daal 1kg|Chana Daal 1kg|Potatoes 1kg|Butter 200g|Yogurt (Dahi) 1kg|Tomatoes 1kg|Black Tea 950g|Onions 1kg|Gram Flour (Besan) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "spicy red powder for curry :: Red Chilli Powder 200g|Turmeric Powder 200g|Vermicelli (Sewaiyan) 400g|Black Tea 950g|Gram Flour (Besan) 1kg|Butter 200g|Washing Powder 1kg|Onions 1kg|Sugar 1kg|Desi Ghee 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "the yellow spice for cooking :: Sunflower Cooking Oil 5L|Butter 200g|Turmeric Powder 200g|Red Chilli Powder 200g|Vermicelli (Sewaiyan) 400g|Desi Ghee 1kg|Garlic 250g|Dishwashing Liquid 500ml|Gram Flour (Besan) 1kg|Moong Daal 1kg": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "loose leaf tea :: Black Tea 950g|Moong Daal 1kg|Garlic 250g|Yogurt (Dahi) 1kg|Red Chilli Powder 200g|Turmeric Powder 200g|Chana Daal 1kg|Wool Shawl|Sunflower Cooking Oil 5L|Basmati Rice 5kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "a carton of fresh milk :: Fresh Milk 1L|Butter 200g|Yogurt (Dahi) 1kg|Desi Ghee 1kg|Masoor Daal 1kg|Eggs (Dozen)|Chana Daal 1kg|Moong Daal 1kg|Sugar 1kg|Potatoes 1kg|Black Tea 950g|Washing Powder 1kg|Garlic 250g|Sunflower Cooking Oil 5L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "a tray of eggs :: Eggs (Dozen)|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Butter 200g|Sugar 1kg|Iodized Salt 800g|Potatoes 1kg|Sandwich Bread Large|Moong Daal 1kg|Sunflower Cooking Oil 5L|Yogurt (Dahi) 1kg|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "sliced loaf for sandwiches :: Sandwich Bread Large|Butter 200g|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Sugar 1kg|Desi Ghee 1kg|Moong Daal 1kg|Tomato Ketchup 800g|Basmati Rice 5kg|Chana Daal 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "curd :: Masoor Daal 1kg|Women's Printed Kurti|Moong Daal 1kg|Desi Ghee 1kg|Chiffon Dupatta|Yogurt (Dahi) 1kg|Peshawari Chappal|Chana Daal 1kg|Turmeric Powder 200g|Kids' Shalwar Kameez": {
+   "choice": 6,
+   "confidence": "high"
+  },
+  "chickpea flour for pakoras :: Gram Flour (Besan) 1kg|White Chickpeas (Kabuli Chana) 1kg|Wheat Flour (Atta) 10kg|Vermicelli (Sewaiyan) 400g|Sugar 1kg|Sunflower Cooking Oil 5L|Red Chilli Powder 200g|Tomato Ketchup 800g|Turmeric Powder 200g|Butter 200g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "thin noodles for a sweet dish :: Vermicelli (Sewaiyan) 400g|Sugar 1kg|Gram Flour (Besan) 1kg|Basmati Rice 5kg|Butter 200g|White Chickpeas (Kabuli Chana) 1kg|Yogurt (Dahi) 1kg|Sandwich Bread Large|Desi Ghee 1kg|Chana Daal 1kg|Red Chilli Powder 200g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "laundry detergent :: Washing Powder 1kg|Dishwashing Liquid 500ml|Men's Cotton Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Women's Lawn Suit 3-Piece|Women's Cigarette Pants|Men's Waistcoat|Kids' Shalwar Kameez|Bath Soap|Fresh Milk 1L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "traditional suit for men :: Men's Waistcoat|Men's Cotton Shalwar Kameez|Men's Embroidered Kurta|Kids' Shalwar Kameez|Women's Khussa|Peshawari Chappal|Women's Lawn Suit 3-Piece|Men's Cotton Socks (3 Pairs)|Women's Cigarette Pants|Wool Shawl": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "sandals from peshawar :: Women's Khussa|Peshawari Chappal|Women's Cigarette Pants|Kids' Shalwar Kameez|Women's Lawn Suit 3-Piece|Chana Daal 1kg|Men's Embroidered Kurta|Turmeric Powder 200g|Men's Waistcoat|Men's Cotton Socks (3 Pairs)|Red Chilli Powder 200g|Moong Daal 1kg": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "sleeveless jacket to wear over a kurta :: Men's Waistcoat|Men's Embroidered Kurta|Wool Shawl|Men's Cotton Shalwar Kameez|Kids' Shalwar Kameez|Women's Khussa|Men's Cotton Socks (3 Pairs)|Women's Lawn Suit 3-Piece|Peshawari Chappal|Chiffon Dupatta": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "warm wrap for winter :: Wool Shawl|Men's Waistcoat|Butter 200g|Sandwich Bread Large|Red Chilli Powder 200g|Women's Khussa|Washing Powder 1kg|Men's Embroidered Kurta|Chiffon Dupatta|Men's Cotton Shalwar Kameez|Men's Cotton Socks (3 Pairs)": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "بریانی کے لمبے چاول :: Basmati Rice 5kg|Chana Daal 1kg|Moong Daal 1kg|Vermicelli (Sewaiyan) 400g|Masoor Daal 1kg|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Yogurt (Dahi) 1kg|Black Tea 950g|White Chickpeas (Kabuli Chana) 1kg|Butter 200g|Desi Ghee 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "روٹی بنانے کا آٹا :: Gram Flour (Besan) 1kg|Sandwich Bread Large|Wheat Flour (Atta) 10kg|Butter 200g|Desi Ghee 1kg|Sugar 1kg|Red Chilli Powder 200g|Turmeric Powder 200g|Eggs (Dozen)|Moong Daal 1kg|White Chickpeas (Kabuli Chana) 1kg|Basmati Rice 5kg|Vermicelli (Sewaiyan) 400g|Sunflower Cooking Oil 5L": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "تلنے والا تیل :: Sunflower Cooking Oil 5L|Butter 200g|Turmeric Powder 200g|Desi Ghee 1kg|Vermicelli (Sewaiyan) 400g|Gram Flour (Besan) 1kg|Red Chilli Powder 200g|Moong Daal 1kg|Black Tea 950g|Chana Daal 1kg|Fresh Milk 1L|Wheat Flour (Atta) 10kg|Tomato Ketchup 800g|Sugar 1kg": {
+   "choice": 1,
+   "confidence": "low"
+  },
+  "خالص گھی :: Desi Ghee 1kg|Masoor Daal 1kg|Yogurt (Dahi) 1kg|Gram Flour (Besan) 1kg|Sugar 1kg|Moong Daal 1kg|Wheat Flour (Atta) 10kg|Kids' Shalwar Kameez|Turmeric Powder 200g|Chiffon Dupatta|Butter 200g|Women's Printed Kurti|Fresh Milk 1L|Men's Cotton Shalwar Kameez": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "پیلی دال :: Moong Daal 1kg|Chana Daal 1kg|Butter 200g|Masoor Daal 1kg|Gram Flour (Besan) 1kg|White Chickpeas (Kabuli Chana) 1kg|Potatoes 1kg|Wheat Flour (Atta) 10kg|Basmati Rice 5kg|Black Tea 950g|Turmeric Powder 200g|Desi Ghee 1kg|Tomato Ketchup 800g|Peshawari Chappal": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "لال دال :: Masoor Daal 1kg|Moong Daal 1kg|Chana Daal 1kg|Yogurt (Dahi) 1kg|Butter 200g|Tomatoes 1kg|Black Tea 950g|Potatoes 1kg|Wool Shawl|Onions 1kg|Kids' Shalwar Kameez|Chiffon Dupatta|Peshawari Chappal|Women's Printed Kurti|Men's Waistcoat|Women's Khussa": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "سالن والی مرچ :: Vermicelli (Sewaiyan) 400g|Red Chilli Powder 200g|Moong Daal 1kg|Chiffon Dupatta|Masoor Daal 1kg|Turmeric Powder 200g|Kids' Shalwar Kameez|Butter 200g|Basmati Rice 5kg|Black Tea 950g|Tomato Ketchup 800g|Gram Flour (Besan) 1kg|Chana Daal 1kg|Women's Printed Kurti|Peshawari Chappal|White Chickpeas (Kabuli Chana) 1kg|Sunflower Cooking Oil 5L|Men's Embroidered Kurta|Men's Cotton Shalwar Kameez": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "پیلا مسالہ :: Sunflower Cooking Oil 5L|Turmeric Powder 200g|Butter 200g|Moong Daal 1kg|Red Chilli Powder 200g|Desi Ghee 1kg|Garlic 250g|Chana Daal 1kg|Vermicelli (Sewaiyan) 400g|Black Tea 950g|Potatoes 1kg|White Chickpeas (Kabuli Chana) 1kg|Peshawari Chappal|Wheat Flour (Atta) 10kg": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "چائے کی پتی کا ڈبہ :: Black Tea 950g|Yogurt (Dahi) 1kg|Moong Daal 1kg|Red Chilli Powder 200g|Turmeric Powder 200g|Fresh Milk 1L|Men's Cotton Socks (3 Pairs)|Masoor Daal 1kg|Butter 200g|Sugar 1kg|Sunflower Cooking Oil 5L|Garlic 250g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "تازہ دودھ کا پیکٹ :: Fresh Milk 1L|Butter 200g|Desi Ghee 1kg|Yogurt (Dahi) 1kg|Black Tea 950g|Sunflower Cooking Oil 5L|Sugar 1kg|Turmeric Powder 200g|Washing Powder 1kg|Masoor Daal 1kg|Tomato Ketchup 800g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "انڈوں کی ٹرے :: Eggs (Dozen)|Gram Flour (Besan) 1kg|Wheat Flour (Atta) 10kg|Butter 200g|Moong Daal 1kg|Sugar 1kg|Desi Ghee 1kg|White Chickpeas (Kabuli Chana) 1kg|Potatoes 1kg|Sunflower Cooking Oil 5L|Iodized Salt 800g|Sandwich Bread Large|Yogurt (Dahi) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "سینڈوچ والی روٹی :: Sandwich Bread Large|Butter 200g|Wheat Flour (Atta) 10kg|Sugar 1kg|Gram Flour (Besan) 1kg|Desi Ghee 1kg|Basmati Rice 5kg|Yogurt (Dahi) 1kg|Tomato Ketchup 800g|Vermicelli (Sewaiyan) 400g|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "پکوڑوں کا آٹا :: Gram Flour (Besan) 1kg|Wheat Flour (Atta) 10kg|Butter 200g|Sunflower Cooking Oil 5L|Turmeric Powder 200g|Desi Ghee 1kg|Red Chilli Powder 200g|Sugar 1kg|Moong Daal 1kg|Masoor Daal 1kg|Vermicelli (Sewaiyan) 400g|Women's Khussa|Peshawari Chappal|Men's Cotton Socks (3 Pairs)|Men's Embroidered Kurta|Chiffon Dupatta|Women's Cigarette Pants|Black Tea 950g|Kids' Shalwar Kameez": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "میٹھی سویاں :: Vermicelli (Sewaiyan) 400g|Moong Daal 1kg|Masoor Daal 1kg|Chana Daal 1kg|Kids' Shalwar Kameez|Butter 200g|Chiffon Dupatta|White Chickpeas (Kabuli Chana) 1kg|Wheat Flour (Atta) 10kg|Sandwich Bread Large|Eggs (Dozen)|Garlic 250g|Sunflower Cooking Oil 5L|Turmeric Powder 200g|Sugar 1kg|Desi Ghee 1kg|Onions 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "کپڑے دھونے والا :: Washing Powder 1kg|Dishwashing Liquid 500ml|Men's Cotton Shalwar Kameez|Bath Soap|Kids' Shalwar Kameez|Turmeric Powder 200g|Chiffon Dupatta|Men's Waistcoat|Men's Cotton Socks (3 Pairs)|Red Chilli Powder 200g|Men's Embroidered Kurta|Desi Ghee 1kg|Women's Lawn Suit 3-Piece|Butter 200g|Iodized Salt 800g|Fresh Milk 1L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "برتن دھونے والا :: Dishwashing Liquid 500ml|Washing Powder 1kg|Bath Soap|Men's Cotton Shalwar Kameez|Masoor Daal 1kg|Chiffon Dupatta|Desi Ghee 1kg|Butter 200g|Vermicelli (Sewaiyan) 400g|Kids' Shalwar Kameez|Iodized Salt 800g|Turmeric Powder 200g|Moong Daal 1kg|Gram Flour (Besan) 1kg|Tomato Ketchup 800g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "مردانہ سوٹ :: Men's Waistcoat|Men's Cotton Shalwar Kameez|Men's Embroidered Kurta|Kids' Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Women's Lawn Suit 3-Piece|Peshawari Chappal|Chiffon Dupatta|Women's Cigarette Pants|Masoor Daal 1kg|Women's Printed Kurti|Women's Khussa": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "گرمیوں کا زنانہ سوٹ :: Women's Lawn Suit 3-Piece|Kids' Shalwar Kameez|Women's Cigarette Pants|Men's Waistcoat|Men's Cotton Shalwar Kameez|Women's Khussa|Chiffon Dupatta|Moong Daal 1kg|Bath Soap|Peshawari Chappal|Women's Printed Kurti|Masoor Daal 1kg|Garlic 250g|White Chickpeas (Kabuli Chana) 1kg|Men's Embroidered Kurta": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "سر ڈھانپنے والی چنری :: Men's Waistcoat|Men's Embroidered Kurta|Women's Khussa|Chiffon Dupatta|Black Tea 950g|Moong Daal 1kg|Wool Shawl|Bath Soap|Peshawari Chappal|Masoor Daal 1kg|Women's Lawn Suit 3-Piece|Kids' Shalwar Kameez|Men's Cotton Shalwar Kameez": {
+   "choice": 4,
+   "confidence": "high"
+  },
+  "سردیوں کی چادر :: Wool Shawl|Men's Waistcoat|Men's Embroidered Kurta|Men's Cotton Shalwar Kameez|Women's Khussa|Men's Cotton Socks (3 Pairs)|Chiffon Dupatta|Red Chilli Powder 200g|Masoor Daal 1kg|Moong Daal 1kg|Kids' Shalwar Kameez|Sandwich Bread Large": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "biryani wale lambe chawal :: Basmati Rice 5kg|Chana Daal 1kg|Moong Daal 1kg|Wheat Flour (Atta) 10kg|Vermicelli (Sewaiyan) 400g|Masoor Daal 1kg|Chiffon Dupatta|Men's Embroidered Kurta|Gram Flour (Besan) 1kg|Wool Shawl|White Chickpeas (Kabuli Chana) 1kg|Butter 200g|Yogurt (Dahi) 1kg|Kids' Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Desi Ghee 1kg|Men's Cotton Shalwar Kameez": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "roti banane wala aata :: Gram Flour (Besan) 1kg|Wheat Flour (Atta) 10kg|Butter 200g|Desi Ghee 1kg|Sugar 1kg|Moong Daal 1kg|Sandwich Bread Large|White Chickpeas (Kabuli Chana) 1kg|Chana Daal 1kg|Basmati Rice 5kg|Sunflower Cooking Oil 5L|Potatoes 1kg|Vermicelli (Sewaiyan) 400g": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "talne ke liye tel :: Sunflower Cooking Oil 5L|Butter 200g|Masoor Daal 1kg|Moong Daal 1kg|Desi Ghee 1kg|Men's Cotton Socks (3 Pairs)|Chiffon Dupatta|Turmeric Powder 200g|Women's Printed Kurti|Kids' Shalwar Kameez|Men's Waistcoat|Men's Cotton Shalwar Kameez|Women's Cigarette Pants|Men's Embroidered Kurta|Gram Flour (Besan) 1kg|Vermicelli (Sewaiyan) 400g|Red Chilli Powder 200g|Tomato Ketchup 800g|Wheat Flour (Atta) 10kg|Sugar 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "asli ghee :: Desi Ghee 1kg|Yogurt (Dahi) 1kg|Gram Flour (Besan) 1kg|Sugar 1kg|Moong Daal 1kg|Wheat Flour (Atta) 10kg|Masoor Daal 1kg|Kids' Shalwar Kameez|Turmeric Powder 200g|Butter 200g|Red Chilli Powder 200g|Chiffon Dupatta|Fresh Milk 1L|Men's Cotton Shalwar Kameez": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "peeli daal :: Moong Daal 1kg|Chana Daal 1kg|Butter 200g|Masoor Daal 1kg|Gram Flour (Besan) 1kg|White Chickpeas (Kabuli Chana) 1kg|Potatoes 1kg|Chiffon Dupatta|Kids' Shalwar Kameez|Wheat Flour (Atta) 10kg|Desi Ghee 1kg|Basmati Rice 5kg|Turmeric Powder 200g|Peshawari Chappal|Black Tea 950g|Women's Cigarette Pants|Women's Printed Kurti": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "laal daal :: Chana Daal 1kg|Masoor Daal 1kg|Moong Daal 1kg|Kids' Shalwar Kameez|Yogurt (Dahi) 1kg|Butter 200g|Tomatoes 1kg|Black Tea 950g|Potatoes 1kg|Wool Shawl|Onions 1kg|Wheat Flour (Atta) 10kg|Basmati Rice 5kg|Peshawari Chappal|White Chickpeas (Kabuli Chana) 1kg|Fresh Milk 1L": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "salan wali mirch :: Vermicelli (Sewaiyan) 400g|Red Chilli Powder 200g|Chiffon Dupatta|Masoor Daal 1kg|Moong Daal 1kg|Turmeric Powder 200g|Kids' Shalwar Kameez|Chana Daal 1kg|Butter 200g|Basmati Rice 5kg|Black Tea 950g|Peshawari Chappal|Women's Printed Kurti|Tomato Ketchup 800g|Gram Flour (Besan) 1kg|White Chickpeas (Kabuli Chana) 1kg|Women's Khussa|Sunflower Cooking Oil 5L|Men's Embroidered Kurta": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "peela masala :: Butter 200g|Vermicelli (Sewaiyan) 400g|Chiffon Dupatta|Sunflower Cooking Oil 5L|Desi Ghee 1kg|Turmeric Powder 200g|Red Chilli Powder 200g|White Chickpeas (Kabuli Chana) 1kg|Sandwich Bread Large|Sugar 1kg|Moong Daal 1kg|Garlic 250g|Black Tea 950g": {
+   "choice": 6,
+   "confidence": "high"
+  },
+  "chai banane wali patti :: Black Tea 950g|Moong Daal 1kg|Chana Daal 1kg|Desi Ghee 1kg|Butter 200g|White Chickpeas (Kabuli Chana) 1kg|Masoor Daal 1kg|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Sugar 1kg|Potatoes 1kg|Garlic 250g|Red Chilli Powder 200g|Yogurt (Dahi) 1kg|Sunflower Cooking Oil 5L|Wool Shawl|Turmeric Powder 200g|Tomatoes 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "taaza doodh ka packet :: Fresh Milk 1L|Butter 200g|Chana Daal 1kg|Yogurt (Dahi) 1kg|Chiffon Dupatta|Black Tea 950g|Moong Daal 1kg|Sugar 1kg|Desi Ghee 1kg|Kids' Shalwar Kameez|Washing Powder 1kg|Turmeric Powder 200g|Wheat Flour (Atta) 10kg|White Chickpeas (Kabuli Chana) 1kg|Tomato Ketchup 800g|Sunflower Cooking Oil 5L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "anday ki tray :: Eggs (Dozen)|Gram Flour (Besan) 1kg|Wheat Flour (Atta) 10kg|Butter 200g|Moong Daal 1kg|Sugar 1kg|Tomato Ketchup 800g|Vermicelli (Sewaiyan) 400g|Sandwich Bread Large|Turmeric Powder 200g|Black Tea 950g|Iodized Salt 800g|Yogurt (Dahi) 1kg|Sunflower Cooking Oil 5L|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "sandwich wali roti :: Sandwich Bread Large|Butter 200g|Wheat Flour (Atta) 10kg|Sugar 1kg|Gram Flour (Besan) 1kg|Desi Ghee 1kg|Basmati Rice 5kg|Yogurt (Dahi) 1kg|Moong Daal 1kg|White Chickpeas (Kabuli Chana) 1kg|Vermicelli (Sewaiyan) 400g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "pakoron wala aata :: Gram Flour (Besan) 1kg|Wheat Flour (Atta) 10kg|Butter 200g|Sunflower Cooking Oil 5L|Turmeric Powder 200g|Chana Daal 1kg|Desi Ghee 1kg|Red Chilli Powder 200g|Sugar 1kg|Moong Daal 1kg|Vermicelli (Sewaiyan) 400g|Masoor Daal 1kg|Women's Khussa|Kids' Shalwar Kameez|Men's Embroidered Kurta|Chiffon Dupatta|Black Tea 950g|Fresh Milk 1L|Women's Printed Kurti": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "meethi sewaiyan :: Vermicelli (Sewaiyan) 400g|Kids' Shalwar Kameez|Chana Daal 1kg|Women's Khussa|Chiffon Dupatta|Men's Embroidered Kurta|Garlic 250g|Basmati Rice 5kg|Sunflower Cooking Oil 5L|Wool Shawl|Red Chilli Powder 200g|Peshawari Chappal|Turmeric Powder 200g|Sugar 1kg|Moong Daal 1kg|White Chickpeas (Kabuli Chana) 1kg|Desi Ghee 1kg|Onions 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "kapre dhone wala :: Washing Powder 1kg|Dishwashing Liquid 500ml|Turmeric Powder 200g|Bath Soap|Red Chilli Powder 200g|Masoor Daal 1kg|Kids' Shalwar Kameez|Moong Daal 1kg|Chiffon Dupatta|Black Tea 950g|Desi Ghee 1kg|Chana Daal 1kg|Peshawari Chappal|Women's Khussa|Butter 200g|Men's Embroidered Kurta|Iodized Salt 800g|Men's Cotton Shalwar Kameez|Fresh Milk 1L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "bartan dhone wala :: Dishwashing Liquid 500ml|Washing Powder 1kg|Bath Soap|Desi Ghee 1kg|Butter 200g|Masoor Daal 1kg|Kids' Shalwar Kameez|Turmeric Powder 200g|Iodized Salt 800g|Black Tea 950g|Moong Daal 1kg|Chiffon Dupatta|Men's Waistcoat|Red Chilli Powder 200g|Men's Cotton Shalwar Kameez|Peshawari Chappal|Men's Embroidered Kurta|Gram Flour (Besan) 1kg|Vermicelli (Sewaiyan) 400g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "gents ka suit :: Kids' Shalwar Kameez|Men's Cotton Shalwar Kameez|Men's Waistcoat|Women's Lawn Suit 3-Piece|Women's Cigarette Pants|Peshawari Chappal|Women's Khussa|Men's Embroidered Kurta|Moong Daal 1kg|Chiffon Dupatta|Men's Cotton Socks (3 Pairs)|Women's Printed Kurti": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "garmiyon ka ladies suit :: Women's Lawn Suit 3-Piece|Women's Khussa|Chiffon Dupatta|Kids' Shalwar Kameez|Men's Cotton Shalwar Kameez|Women's Printed Kurti|Men's Waistcoat|Peshawari Chappal|Women's Cigarette Pants|Men's Embroidered Kurta|Bath Soap": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "sar dhakne wali chunri :: Chana Daal 1kg|Moong Daal 1kg|Women's Khussa|Kids' Shalwar Kameez|Basmati Rice 5kg|Men's Embroidered Kurta|Wool Shawl|Peshawari Chappal|Masoor Daal 1kg|Men's Waistcoat|Chiffon Dupatta|Wheat Flour (Atta) 10kg|Men's Cotton Shalwar Kameez|Women's Printed Kurti|Red Chilli Powder 200g|Women's Lawn Suit 3-Piece": {
+   "choice": 11,
+   "confidence": "high"
+  },
+  "sardiyon ki chaadar :: Wool Shawl|Turmeric Powder 200g|Butter 200g|Desi Ghee 1kg|Chana Daal 1kg|Iodized Salt 800g|Moong Daal 1kg|Men's Waistcoat|Red Chilli Powder 200g|Men's Embroidered Kurta|Masoor Daal 1kg|Chiffon Dupatta|Sugar 1kg|Men's Cotton Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Women's Khussa|Kids' Shalwar Kameez|Sandwich Bread Large": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "برتن دھونے کا لیکوئڈ :: Dishwashing Liquid 500ml|Bath Soap|Washing Powder 1kg|Desi Ghee 1kg|Butter 200g|Turmeric Powder 200g|Masoor Daal 1kg|Iodized Salt 800g|Moong Daal 1kg|Chiffon Dupatta|Red Chilli Powder 200g|Gram Flour (Besan) 1kg|Vermicelli (Sewaiyan) 400g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "صابن :: Bath Soap|Dishwashing Liquid 500ml|Butter 200g|Chiffon Dupatta|Red Chilli Powder 200g|Men's Cotton Shalwar Kameez|Yogurt (Dahi) 1kg|Iodized Salt 800g|Moong Daal 1kg|Kids' Shalwar Kameez|Washing Powder 1kg|Vermicelli (Sewaiyan) 400g|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "دوپٹہ :: Chiffon Dupatta|Desi Ghee 1kg|Chana Daal 1kg|Vermicelli (Sewaiyan) 400g|White Chickpeas (Kabuli Chana) 1kg|Women's Khussa|Fresh Milk 1L|Moong Daal 1kg|Masoor Daal 1kg|Black Tea 950g|Women's Printed Kurti|Men's Embroidered Kurta": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "کھسہ :: Women's Khussa|Kids' Shalwar Kameez|Moong Daal 1kg|Chana Daal 1kg|Women's Printed Kurti|Chiffon Dupatta|Masoor Daal 1kg|Men's Embroidered Kurta|Black Tea 950g|Turmeric Powder 200g|Men's Waistcoat|Wool Shawl": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "چنی :: Wool Shawl|Men's Embroidered Kurta|Chiffon Dupatta|Men's Waistcoat|Women's Khussa|Men's Cotton Shalwar Kameez|Kids' Shalwar Kameez|Moong Daal 1kg|Chana Daal 1kg|Black Tea 950g|Men's Cotton Socks (3 Pairs)|Red Chilli Powder 200g|Women's Printed Kurti|White Chickpeas (Kabuli Chana) 1kg|Vermicelli (Sewaiyan) 400g|Gram Flour (Besan) 1kg|Women's Lawn Suit 3-Piece": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "khana pakane ka tel :: Sunflower Cooking Oil 5L|Butter 200g|Moong Daal 1kg|Masoor Daal 1kg|White Chickpeas (Kabuli Chana) 1kg|Chiffon Dupatta|Desi Ghee 1kg|Chana Daal 1kg|Men's Embroidered Kurta|Peshawari Chappal|Turmeric Powder 200g|Kids' Shalwar Kameez|Wool Shawl|Men's Waistcoat|Vermicelli (Sewaiyan) 400g|Gram Flour (Besan) 1kg|Red Chilli Powder 200g|Tomato Ketchup 800g|Wheat Flour (Atta) 10kg|Sugar 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "lehsan :: Garlic 250g|Onions 1kg|Vermicelli (Sewaiyan) 400g|Potatoes 1kg|Tomatoes 1kg|Kids' Shalwar Kameez|Moong Daal 1kg|Tomato Ketchup 800g|Chiffon Dupatta|Chana Daal 1kg|Masoor Daal 1kg|Butter 200g|White Chickpeas (Kabuli Chana) 1kg|Sunflower Cooking Oil 5L|Black Tea 950g|Women's Khussa|Desi Ghee 1kg|Turmeric Powder 200g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "kapre dhone ka powder :: Washing Powder 1kg|Dishwashing Liquid 500ml|Turmeric Powder 200g|Red Chilli Powder 200g|Bath Soap|Butter 200g|Desi Ghee 1kg|Black Tea 950g|Gram Flour (Besan) 1kg|Iodized Salt 800g|Men's Cotton Shalwar Kameez|Fresh Milk 1L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "bartan dhone ka liquid :: Dishwashing Liquid 500ml|Washing Powder 1kg|Bath Soap|Desi Ghee 1kg|Butter 200g|Black Tea 950g|Turmeric Powder 200g|Iodized Salt 800g|Red Chilli Powder 200g|Gram Flour (Besan) 1kg|Vermicelli (Sewaiyan) 400g|Fresh Milk 1L|Masoor Daal 1kg|Yogurt (Dahi) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "sabun :: Bath Soap|Dishwashing Liquid 500ml|Iodized Salt 800g|Butter 200g|Washing Powder 1kg|Men's Cotton Shalwar Kameez|Red Chilli Powder 200g|Chiffon Dupatta|Wool Shawl|Kids' Shalwar Kameez|Vermicelli (Sewaiyan) 400g|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "honey :: Butter 200g|Sugar 1kg|Desi Ghee 1kg|Wheat Flour (Atta) 10kg|Sandwich Bread Large|Gram Flour (Besan) 1kg|Vermicelli (Sewaiyan) 400g|Moong Daal 1kg|Yogurt (Dahi) 1kg|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "instant coffee :: Black Tea 950g|Butter 200g|Fresh Milk 1L|Sunflower Cooking Oil 5L|Red Chilli Powder 200g|Desi Ghee 1kg|Turmeric Powder 200g|Gram Flour (Besan) 1kg|Tomato Ketchup 800g|Eggs (Dozen)": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "cornflakes :: Tomato Ketchup 800g|Tomatoes 1kg|Wheat Flour (Atta) 10kg|Onions 1kg|Black Tea 950g|Moong Daal 1kg|Potatoes 1kg|White Chickpeas (Kabuli Chana) 1kg|Gram Flour (Besan) 1kg|Sunflower Cooking Oil 5L": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "olive oil :: Sunflower Cooking Oil 5L|Butter 200g|Turmeric Powder 200g|Vermicelli (Sewaiyan) 400g|Gram Flour (Besan) 1kg|Desi Ghee 1kg|Iodized Salt 800g|Sugar 1kg|Chana Daal 1kg|Red Chilli Powder 200g": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "mangoes :: Chana Daal 1kg|Moong Daal 1kg|Potatoes 1kg|Sugar 1kg|Tomatoes 1kg|White Chickpeas (Kabuli Chana) 1kg|Red Chilli Powder 200g|Basmati Rice 5kg|Masoor Daal 1kg|Gram Flour (Besan) 1kg": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "jeans :: Women's Cigarette Pants|Women's Lawn Suit 3-Piece|Men's Cotton Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Men's Waistcoat|Kids' Shalwar Kameez|Sandwich Bread Large|Peshawari Chappal|Sugar 1kg|Women's Khussa": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "sneakers :: Women's Khussa|Women's Cigarette Pants|Peshawari Chappal|Men's Cotton Socks (3 Pairs)|Men's Waistcoat|Women's Lawn Suit 3-Piece|Masoor Daal 1kg|Red Chilli Powder 200g|Kids' Shalwar Kameez|Men's Cotton Shalwar Kameez": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "lipstick :: Chiffon Dupatta|Bath Soap|Red Chilli Powder 200g|Turmeric Powder 200g|Washing Powder 1kg|Women's Printed Kurti|Sunflower Cooking Oil 5L|White Chickpeas (Kabuli Chana) 1kg|Women's Lawn Suit 3-Piece|Women's Cigarette Pants": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "baby diapers :: Women's Cigarette Pants|Kids' Shalwar Kameez|Women's Lawn Suit 3-Piece|Eggs (Dozen)|Fresh Milk 1L|Peshawari Chappal|Masoor Daal 1kg|Desi Ghee 1kg|Women's Khussa|Yogurt (Dahi) 1kg": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "chocolate bar :: Butter 200g|Sandwich Bread Large|Black Tea 950g|Sugar 1kg|Yogurt (Dahi) 1kg|Desi Ghee 1kg|Bath Soap|Women's Cigarette Pants|Chana Daal 1kg|Vermicelli (Sewaiyan) 400g": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "شہد :: Butter 200g|Sugar 1kg|Desi Ghee 1kg|Sandwich Bread Large|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Moong Daal 1kg|Vermicelli (Sewaiyan) 400g|Yogurt (Dahi) 1kg|Bath Soap|Chiffon Dupatta|White Chickpeas (Kabuli Chana) 1kg|Chana Daal 1kg|Kids' Shalwar Kameez": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "آم :: Chana Daal 1kg|Sugar 1kg|Basmati Rice 5kg|Moong Daal 1kg|Potatoes 1kg|White Chickpeas (Kabuli Chana) 1kg|Red Chilli Powder 200g|Gram Flour (Besan) 1kg|Vermicelli (Sewaiyan) 400g|Tomatoes 1kg|Eggs (Dozen)|Masoor Daal 1kg|Yogurt (Dahi) 1kg|Chiffon Dupatta|Butter 200g|Kids' Shalwar Kameez": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "کیلے :: Potatoes 1kg|Desi Ghee 1kg|Gram Flour (Besan) 1kg|Butter 200g|Moong Daal 1kg|Chiffon Dupatta|White Chickpeas (Kabuli Chana) 1kg|Kids' Shalwar Kameez|Chana Daal 1kg|Sugar 1kg|Women's Printed Kurti|Wheat Flour (Atta) 10kg|Masoor Daal 1kg|Tomatoes 1kg|Women's Khussa": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "مچھلی :: White Chickpeas (Kabuli Chana) 1kg|Vermicelli (Sewaiyan) 400g|Chana Daal 1kg|Sandwich Bread Large|Chiffon Dupatta|Masoor Daal 1kg|Moong Daal 1kg|Butter 200g|Iodized Salt 800g|Eggs (Dozen)": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "گوشت :: White Chickpeas (Kabuli Chana) 1kg|Sandwich Bread Large|Vermicelli (Sewaiyan) 400g|Butter 200g|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Basmati Rice 5kg|Chiffon Dupatta|Masoor Daal 1kg|Men's Cotton Shalwar Kameez|Men's Embroidered Kurta": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "جینز :: Women's Cigarette Pants|Men's Cotton Socks (3 Pairs)|Men's Cotton Shalwar Kameez|Women's Lawn Suit 3-Piece|Men's Waistcoat|Kids' Shalwar Kameez|Sandwich Bread Large|Peshawari Chappal|Chiffon Dupatta|Women's Khussa|Sugar 1kg|Masoor Daal 1kg|Moong Daal 1kg|Desi Ghee 1kg|Chana Daal 1kg|Black Tea 950g": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "لپ اسٹک :: Masoor Daal 1kg|Chiffon Dupatta|Moong Daal 1kg|Black Tea 950g|Men's Waistcoat|Kids' Shalwar Kameez|Peshawari Chappal|Women's Khussa|Women's Cigarette Pants|Women's Printed Kurti|Turmeric Powder 200g|Red Chilli Powder 200g|Bath Soap|Sunflower Cooking Oil 5L|White Chickpeas (Kabuli Chana) 1kg|Washing Powder 1kg|Desi Ghee 1kg|Butter 200g": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "بچوں کے ڈائپر :: Kids' Shalwar Kameez|Butter 200g|Women's Cigarette Pants|Moong Daal 1kg|Vermicelli (Sewaiyan) 400g|Desi Ghee 1kg|Eggs (Dozen)|Sandwich Bread Large|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Masoor Daal 1kg|Women's Lawn Suit 3-Piece|Peshawari Chappal|Men's Waistcoat|Yogurt (Dahi) 1kg|Women's Khussa|Men's Cotton Socks (3 Pairs)": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "چاکلیٹ :: Butter 200g|Desi Ghee 1kg|Yogurt (Dahi) 1kg|Sandwich Bread Large|Black Tea 950g|Sugar 1kg|Wheat Flour (Atta) 10kg|Turmeric Powder 200g|Fresh Milk 1L|Moong Daal 1kg|Chana Daal 1kg": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "shehad :: Butter 200g|Sugar 1kg|Desi Ghee 1kg|Sandwich Bread Large|Women's Printed Kurti|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Chana Daal 1kg|Vermicelli (Sewaiyan) 400g|Women's Khussa|Moong Daal 1kg|Yogurt (Dahi) 1kg|Bath Soap|Chiffon Dupatta|Masoor Daal 1kg|Fresh Milk 1L|Kids' Shalwar Kameez|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "coffee :: Black Tea 950g|Butter 200g|Fresh Milk 1L|Sunflower Cooking Oil 5L|Red Chilli Powder 200g|Desi Ghee 1kg|Tomato Ketchup 800g|Sandwich Bread Large|Yogurt (Dahi) 1kg|Sugar 1kg": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "aam :: Chana Daal 1kg|Sugar 1kg|Basmati Rice 5kg|Moong Daal 1kg|Potatoes 1kg|White Chickpeas (Kabuli Chana) 1kg|Red Chilli Powder 200g|Gram Flour (Besan) 1kg|Vermicelli (Sewaiyan) 400g|Tomatoes 1kg|Masoor Daal 1kg|Kids' Shalwar Kameez|Wheat Flour (Atta) 10kg|Fresh Milk 1L|Men's Cotton Shalwar Kameez|Chiffon Dupatta|Men's Embroidered Kurta": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "kele :: Potatoes 1kg|Kids' Shalwar Kameez|Desi Ghee 1kg|Chiffon Dupatta|Gram Flour (Besan) 1kg|Butter 200g|Moong Daal 1kg|Masoor Daal 1kg|White Chickpeas (Kabuli Chana) 1kg|Chana Daal 1kg|Black Tea 950g|Peshawari Chappal|Sugar 1kg|Women's Printed Kurti|Women's Khussa|Wheat Flour (Atta) 10kg|Tomatoes 1kg": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "machli :: Chiffon Dupatta|Masoor Daal 1kg|Kids' Shalwar Kameez|Turmeric Powder 200g|Chana Daal 1kg|Men's Cotton Shalwar Kameez|Vermicelli (Sewaiyan) 400g|Black Tea 950g|Men's Embroidered Kurta|Moong Daal 1kg|White Chickpeas (Kabuli Chana) 1kg|Sandwich Bread Large|Butter 200g|Iodized Salt 800g|Eggs (Dozen)": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "gosht :: White Chickpeas (Kabuli Chana) 1kg|Sandwich Bread Large|Vermicelli (Sewaiyan) 400g|Masoor Daal 1kg|Chiffon Dupatta|Kids' Shalwar Kameez|Butter 200g|Wheat Flour (Atta) 10kg|Basmati Rice 5kg|Gram Flour (Besan) 1kg|Men's Cotton Shalwar Kameez|Women's Printed Kurti|Desi Ghee 1kg|Men's Embroidered Kurta|Yogurt (Dahi) 1kg|Moong Daal 1kg|Women's Cigarette Pants|Men's Waistcoat|Fresh Milk 1L": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "jeans ki pant :: Women's Cigarette Pants|Men's Waistcoat|Women's Lawn Suit 3-Piece|Men's Cotton Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Kids' Shalwar Kameez|Peshawari Chappal|Sandwich Bread Large|Women's Khussa|Sugar 1kg": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "bachon ke pampers :: Kids' Shalwar Kameez|Masoor Daal 1kg|Moong Daal 1kg|Peshawari Chappal|Chiffon Dupatta|Men's Cotton Shalwar Kameez|Women's Cigarette Pants|Men's Waistcoat|Chana Daal 1kg|Women's Printed Kurti|Men's Cotton Socks (3 Pairs)|Women's Lawn Suit 3-Piece|Eggs (Dozen)|Fresh Milk 1L|Desi Ghee 1kg|Yogurt (Dahi) 1kg|Washing Powder 1kg": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "chocolate :: Butter 200g|Desi Ghee 1kg|Sandwich Bread Large|Yogurt (Dahi) 1kg|Black Tea 950g|Sugar 1kg|Wheat Flour (Atta) 10kg|Turmeric Powder 200g|Chana Daal 1kg|Fresh Milk 1L": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "sweetener for tea :: Black Tea 950g|Yogurt (Dahi) 1kg|Butter 200g|Sugar 1kg|Vermicelli (Sewaiyan) 400g|Sunflower Cooking Oil 5L|Turmeric Powder 200g|Fresh Milk 1L|Red Chilli Powder 200g|Desi Ghee 1kg|Chana Daal 1kg": {
+   "choice": 4,
+   "confidence": "high"
+  },
+  "something to make food salty :: Iodized Salt 800g|Butter 200g|Dishwashing Liquid 500ml|Turmeric Powder 200g|Vermicelli (Sewaiyan) 400g|Washing Powder 1kg|Red Chilli Powder 200g|Sugar 1kg|Desi Ghee 1kg|Gram Flour (Besan) 1kg|Bath Soap|Moong Daal 1kg|Chana Daal 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "spread for toast :: Sandwich Bread Large|Butter 200g|Sugar 1kg|Chana Daal 1kg|Desi Ghee 1kg|Wheat Flour (Atta) 10kg|Yogurt (Dahi) 1kg|Moong Daal 1kg|Tomato Ketchup 800g|Black Tea 950g": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "vegetable that makes you cry :: Onions 1kg|Garlic 250g|Vermicelli (Sewaiyan) 400g|White Chickpeas (Kabuli Chana) 1kg|Potatoes 1kg|Basmati Rice 5kg|Tomatoes 1kg|Tomato Ketchup 800g|Gram Flour (Besan) 1kg|Sunflower Cooking Oil 5L|Red Chilli Powder 200g|Chiffon Dupatta|Moong Daal 1kg|Turmeric Powder 200g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "vegetable for making french fries :: Potatoes 1kg|Butter 200g|Onions 1kg|Vermicelli (Sewaiyan) 400g|Gram Flour (Besan) 1kg|Sunflower Cooking Oil 5L|Tomato Ketchup 800g|Desi Ghee 1kg|White Chickpeas (Kabuli Chana) 1kg|Garlic 250g|Wheat Flour (Atta) 10kg|Moong Daal 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "juicy red vegetable for salad :: Tomatoes 1kg|Onions 1kg|Garlic 250g|Vermicelli (Sewaiyan) 400g|Tomato Ketchup 800g|White Chickpeas (Kabuli Chana) 1kg|Potatoes 1kg|Red Chilli Powder 200g|Gram Flour (Besan) 1kg|Masoor Daal 1kg|Wheat Flour (Atta) 10kg|Turmeric Powder 200g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "strong smelling cloves for cooking :: Turmeric Powder 200g|Butter 200g|Red Chilli Powder 200g|Dishwashing Liquid 500ml|Desi Ghee 1kg|Washing Powder 1kg|Tomato Ketchup 800g|Garlic 250g|Sunflower Cooking Oil 5L|Bath Soap|Moong Daal 1kg": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "legumes for making hummus :: White Chickpeas (Kabuli Chana) 1kg|Gram Flour (Besan) 1kg|Vermicelli (Sewaiyan) 400g|Wheat Flour (Atta) 10kg|Moong Daal 1kg|Basmati Rice 5kg|Onions 1kg|Potatoes 1kg|Turmeric Powder 200g|Chiffon Dupatta|Chana Daal 1kg|Women's Lawn Suit 3-Piece|Tomato Ketchup 800g|Garlic 250g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "red sauce for fries :: Tomato Ketchup 800g|Butter 200g|Potatoes 1kg|Onions 1kg|Vermicelli (Sewaiyan) 400g|Gram Flour (Besan) 1kg|Desi Ghee 1kg|Sunflower Cooking Oil 5L|Dishwashing Liquid 500ml|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "bar for washing hands and body :: Dishwashing Liquid 500ml|Washing Powder 1kg|Bath Soap|Men's Waistcoat|Men's Cotton Shalwar Kameez|Iodized Salt 800g|Butter 200g|Men's Embroidered Kurta|Chiffon Dupatta|Men's Cotton Socks (3 Pairs)": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "fancy shirt for men for eid :: Men's Waistcoat|Men's Embroidered Kurta|Men's Cotton Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Kids' Shalwar Kameez|Women's Cigarette Pants|Women's Khussa|Women's Lawn Suit 3-Piece|Washing Powder 1kg|Peshawari Chappal": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "short top for girls :: Women's Cigarette Pants|Women's Printed Kurti|Kids' Shalwar Kameez|Men's Waistcoat|Women's Khussa|White Chickpeas (Kabuli Chana) 1kg|Moong Daal 1kg|Peshawari Chappal|Men's Cotton Socks (3 Pairs)|Chiffon Dupatta": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "flat traditional shoes for ladies :: Women's Khussa|Women's Cigarette Pants|Men's Waistcoat|Peshawari Chappal|Women's Lawn Suit 3-Piece|Men's Cotton Socks (3 Pairs)|Women's Printed Kurti|Men's Cotton Shalwar Kameez|Men's Embroidered Kurta|Kids' Shalwar Kameez": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "traditional outfit for a small boy :: Kids' Shalwar Kameez|Men's Embroidered Kurta|Men's Waistcoat|Women's Khussa|Men's Cotton Shalwar Kameez|Wool Shawl|Peshawari Chappal|Chiffon Dupatta|Women's Lawn Suit 3-Piece|Men's Cotton Socks (3 Pairs)": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "something to wear inside shoes :: Women's Khussa|Men's Waistcoat|Women's Cigarette Pants|Peshawari Chappal|Red Chilli Powder 200g|Men's Cotton Socks (3 Pairs)|Washing Powder 1kg|Women's Lawn Suit 3-Piece|Kids' Shalwar Kameez|Men's Embroidered Kurta|Turmeric Powder 200g": {
+   "choice": 6,
+   "confidence": "high"
+  },
+  "slim trousers for ladies :: Women's Cigarette Pants|Men's Waistcoat|Women's Khussa|Women's Lawn Suit 3-Piece|Men's Cotton Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Peshawari Chappal|Women's Printed Kurti|Kids' Shalwar Kameez|Washing Powder 1kg|Chiffon Dupatta|Men's Embroidered Kurta": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "liquid soap for plates :: Dishwashing Liquid 500ml|Bath Soap|Butter 200g|Iodized Salt 800g|Washing Powder 1kg|Vermicelli (Sewaiyan) 400g|Desi Ghee 1kg|Red Chilli Powder 200g|Turmeric Powder 200g|Onions 1kg|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "breakfast loaf :: Wheat Flour (Atta) 10kg|Sandwich Bread Large|Butter 200g|Gram Flour (Besan) 1kg|Eggs (Dozen)|Desi Ghee 1kg|Yogurt (Dahi) 1kg|Sugar 1kg|Potatoes 1kg|Moong Daal 1kg": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "three piece summer dress for women :: Women's Lawn Suit 3-Piece|Women's Khussa|Kids' Shalwar Kameez|Men's Cotton Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Men's Waistcoat|Chiffon Dupatta|Women's Cigarette Pants|Men's Embroidered Kurta|Peshawari Chappal": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "leather footwear for men :: Men's Waistcoat|Women's Khussa|Peshawari Chappal|Men's Cotton Shalwar Kameez|Men's Embroidered Kurta|Men's Cotton Socks (3 Pairs)|Women's Cigarette Pants|Kids' Shalwar Kameez|Women's Lawn Suit 3-Piece|Wool Shawl": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "cough syrup :: Sugar 1kg|Dishwashing Liquid 500ml|Gram Flour (Besan) 1kg|Red Chilli Powder 200g|Butter 200g|Washing Powder 1kg|Bath Soap|Turmeric Powder 200g|Desi Ghee 1kg|Wheat Flour (Atta) 10kg": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "phone charger :: Tomatoes 1kg|Tomato Ketchup 800g|Sugar 1kg|Women's Lawn Suit 3-Piece|Dishwashing Liquid 500ml|Iodized Salt 800g|Onions 1kg|Fresh Milk 1L|Garlic 250g|Men's Waistcoat": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "fish fillet :: White Chickpeas (Kabuli Chana) 1kg|Sandwich Bread Large|Vermicelli (Sewaiyan) 400g|Butter 200g|Eggs (Dozen)|Moong Daal 1kg|Chana Daal 1kg|Gram Flour (Besan) 1kg|Iodized Salt 800g|Chiffon Dupatta": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "school bag :: Kids' Shalwar Kameez|Men's Waistcoat|Peshawari Chappal|Women's Lawn Suit 3-Piece|Moong Daal 1kg|Basmati Rice 5kg|Fresh Milk 1L|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Sandwich Bread Large": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "چائے میں ڈالنے والی مٹھاس :: Black Tea 950g|Yogurt (Dahi) 1kg|Butter 200g|Sugar 1kg|Turmeric Powder 200g|Vermicelli (Sewaiyan) 400g|Sunflower Cooking Oil 5L|Moong Daal 1kg|Red Chilli Powder 200g|Fresh Milk 1L|Wool Shawl|Desi Ghee 1kg": {
+   "choice": 4,
+   "confidence": "high"
+  },
+  "کھانا نمکین کرنے والی چیز :: Iodized Salt 800g|Butter 200g|Dishwashing Liquid 500ml|Desi Ghee 1kg|Moong Daal 1kg|Vermicelli (Sewaiyan) 400g|Sugar 1kg|Turmeric Powder 200g|Chana Daal 1kg|Potatoes 1kg|Sandwich Bread Large|Tomatoes 1kg|Bath Soap": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "توس پر لگانے والی چیز :: Sandwich Bread Large|Moong Daal 1kg|Butter 200g|Masoor Daal 1kg|Chiffon Dupatta|Men's Embroidered Kurta|Kids' Shalwar Kameez|Sugar 1kg|Peshawari Chappal|Chana Daal 1kg|Men's Waistcoat|Women's Khussa|Men's Cotton Shalwar Kameez|Desi Ghee 1kg|Yogurt (Dahi) 1kg|Wheat Flour (Atta) 10kg|Tomato Ketchup 800g|Black Tea 950g": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "کاٹنے پر رلانے والی سبزی :: Onions 1kg|Vermicelli (Sewaiyan) 400g|Potatoes 1kg|Garlic 250g|Tomatoes 1kg|White Chickpeas (Kabuli Chana) 1kg|Moong Daal 1kg|Tomato Ketchup 800g|Gram Flour (Besan) 1kg|Sugar 1kg|Basmati Rice 5kg|Sunflower Cooking Oil 5L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "چپس بنانے والی سبزی :: Vermicelli (Sewaiyan) 400g|Gram Flour (Besan) 1kg|Onions 1kg|White Chickpeas (Kabuli Chana) 1kg|Tomato Ketchup 800g|Potatoes 1kg|Garlic 250g|Sunflower Cooking Oil 5L|Turmeric Powder 200g|Sugar 1kg|Tomatoes 1kg|Wheat Flour (Atta) 10kg": {
+   "choice": 6,
+   "confidence": "high"
+  },
+  "سلاد کی لال سبزی :: Onions 1kg|Tomatoes 1kg|Garlic 250g|White Chickpeas (Kabuli Chana) 1kg|Vermicelli (Sewaiyan) 400g|Potatoes 1kg|Moong Daal 1kg|Red Chilli Powder 200g|Tomato Ketchup 800g|Gram Flour (Besan) 1kg": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "رائتہ بنانے والی چیز :: Masoor Daal 1kg|Moong Daal 1kg|Wool Shawl|Kids' Shalwar Kameez|Chiffon Dupatta|Women's Printed Kurti|Men's Embroidered Kurta|Chana Daal 1kg|Peshawari Chappal|Black Tea 950g|Garlic 250g|Butter 200g|Potatoes 1kg|Turmeric Powder 200g|Bath Soap|Red Chilli Powder 200g|Iodized Salt 800g": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "حلوہ بنانے والی دال :: Moong Daal 1kg|Chana Daal 1kg|Butter 200g|Masoor Daal 1kg|Turmeric Powder 200g|Men's Embroidered Kurta|Kids' Shalwar Kameez|Sandwich Bread Large|Sugar 1kg|Yogurt (Dahi) 1kg|Black Tea 950g|Desi Ghee 1kg|Men's Cotton Shalwar Kameez|Basmati Rice 5kg|Wool Shawl|Chiffon Dupatta": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "فرائز کے ساتھ والی لال چٹنی :: Red Chilli Powder 200g|Butter 200g|Turmeric Powder 200g|Tomato Ketchup 800g|Sunflower Cooking Oil 5L|Vermicelli (Sewaiyan) 400g|Potatoes 1kg|Onions 1kg|Black Tea 950g|Garlic 250g|Desi Ghee 1kg|Masoor Daal 1kg|Gram Flour (Besan) 1kg|Dishwashing Liquid 500ml": {
+   "choice": 4,
+   "confidence": "high"
+  },
+  "نہانے والی ٹکیہ :: Bath Soap|Dishwashing Liquid 500ml|Masoor Daal 1kg|Moong Daal 1kg|Kids' Shalwar Kameez|Chiffon Dupatta|Chana Daal 1kg|Peshawari Chappal|Black Tea 950g|Women's Khussa|Women's Printed Kurti|Washing Powder 1kg|Men's Embroidered Kurta|Iodized Salt 800g|Butter 200g|Men's Cotton Shalwar Kameez|Red Chilli Powder 200g|Desi Ghee 1kg|Yogurt (Dahi) 1kg|Fresh Milk 1L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "عید کے لیے مردانہ کڑھائی والی قمیض :: Men's Embroidered Kurta|Men's Waistcoat|Men's Cotton Shalwar Kameez|Men's Cotton Socks (3 Pairs)|Women's Khussa|Kids' Shalwar Kameez|Chiffon Dupatta|Peshawari Chappal|Women's Printed Kurti|Wool Shawl|Washing Powder 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "لڑکیوں کی چھوٹی قمیض :: Kids' Shalwar Kameez|Women's Khussa|Women's Cigarette Pants|Women's Printed Kurti|Chiffon Dupatta|Men's Embroidered Kurta|Women's Lawn Suit 3-Piece|White Chickpeas (Kabuli Chana) 1kg|Men's Cotton Socks (3 Pairs)|Men's Cotton Shalwar Kameez": {
+   "choice": 4,
+   "confidence": "high"
+  },
+  "دلہن کی کڑھائی والی جوتی :: Women's Khussa|Women's Lawn Suit 3-Piece|Chiffon Dupatta|Men's Embroidered Kurta|Women's Cigarette Pants|Kids' Shalwar Kameez|Peshawari Chappal|Men's Waistcoat|Men's Cotton Socks (3 Pairs)|Men's Cotton Shalwar Kameez|Women's Printed Kurti|Wool Shawl|Black Tea 950g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "بچوں کا سوٹ :: Kids' Shalwar Kameez|Women's Lawn Suit 3-Piece|Men's Waistcoat|Chiffon Dupatta|Men's Cotton Socks (3 Pairs)|Women's Khussa|Moong Daal 1kg|Men's Cotton Shalwar Kameez|Masoor Daal 1kg|Men's Embroidered Kurta|Women's Cigarette Pants|Peshawari Chappal": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "جوتوں کے اندر پہننے والی چیز :: Women's Khussa|Women's Cigarette Pants|Men's Waistcoat|Peshawari Chappal|Men's Cotton Socks (3 Pairs)|Kids' Shalwar Kameez|Men's Embroidered Kurta|Men's Cotton Shalwar Kameez|Women's Lawn Suit 3-Piece|Masoor Daal 1kg|Red Chilli Powder 200g|Turmeric Powder 200g": {
+   "choice": 5,
+   "confidence": "high"
+  },
+  "زنانہ پتلون :: Women's Khussa|Women's Cigarette Pants|Men's Waistcoat|Women's Lawn Suit 3-Piece|Men's Cotton Socks (3 Pairs)|Men's Cotton Shalwar Kameez|Kids' Shalwar Kameez|Peshawari Chappal|Women's Printed Kurti|Chiffon Dupatta|Men's Embroidered Kurta": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "کرتے کے اوپر پہننے والی جیکٹ :: Men's Waistcoat|Men's Cotton Shalwar Kameez|Washing Powder 1kg|Women's Cigarette Pants|Women's Lawn Suit 3-Piece|Kids' Shalwar Kameez|Men's Embroidered Kurta|Wool Shawl|Peshawari Chappal|Men's Cotton Socks (3 Pairs)|Women's Khussa": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "مردانہ چمڑے کے سینڈل :: Men's Waistcoat|Peshawari Chappal|Men's Cotton Shalwar Kameez|Men's Embroidered Kurta|Women's Khussa|Men's Cotton Socks (3 Pairs)|Women's Cigarette Pants|Women's Lawn Suit 3-Piece|Wool Shawl|Kids' Shalwar Kameez|Chiffon Dupatta|Red Chilli Powder 200g": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "ناشتے کے سلائس :: Butter 200g|Women's Printed Kurti|Sandwich Bread Large|Chiffon Dupatta|Moong Daal 1kg|Women's Khussa|Men's Cotton Socks (3 Pairs)|Men's Embroidered Kurta|Kids' Shalwar Kameez|Masoor Daal 1kg|Peshawari Chappal|Eggs (Dozen)|Men's Waistcoat|Gram Flour (Besan) 1kg|Wheat Flour (Atta) 10kg|Desi Ghee 1kg|Vermicelli (Sewaiyan) 400g|Potatoes 1kg|Sugar 1kg": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "کھچڑی والی دال :: Moong Daal 1kg|Chana Daal 1kg|Masoor Daal 1kg|Gram Flour (Besan) 1kg|Potatoes 1kg|Yogurt (Dahi) 1kg|Vermicelli (Sewaiyan) 400g|Butter 200g|Black Tea 950g|Basmati Rice 5kg|Chiffon Dupatta|Kids' Shalwar Kameez|Men's Embroidered Kurta|Peshawari Chappal|Men's Waistcoat|Women's Printed Kurti": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "بخار کی دوا :: Red Chilli Powder 200g|Butter 200g|Black Tea 950g|Bath Soap|Turmeric Powder 200g|Fresh Milk 1L|Vermicelli (Sewaiyan) 400g|Yogurt (Dahi) 1kg|Chiffon Dupatta|Masoor Daal 1kg|Gram Flour (Besan) 1kg|Chana Daal 1kg": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "مرغی کا گوشت :: White Chickpeas (Kabuli Chana) 1kg|Gram Flour (Besan) 1kg|Vermicelli (Sewaiyan) 400g|Tomato Ketchup 800g|Wheat Flour (Atta) 10kg|Sandwich Bread Large|Chiffon Dupatta|Moong Daal 1kg|Potatoes 1kg|Eggs (Dozen)|Basmati Rice 5kg|Butter 200g": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "موبائل کا کور :: Chiffon Dupatta|Kids' Shalwar Kameez|Peshawari Chappal|Men's Waistcoat|Women's Printed Kurti|Women's Lawn Suit 3-Piece|Women's Khussa|Moong Daal 1kg|Women's Cigarette Pants|Men's Embroidered Kurta|Masoor Daal 1kg|White Chickpeas (Kabuli Chana) 1kg|Bath Soap|Black Tea 950g|Sugar 1kg": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "سیب کا رس :: Potatoes 1kg|Sugar 1kg|Butter 200g|Tomato Ketchup 800g|Wool Shawl|Masoor Daal 1kg|Tomatoes 1kg|Desi Ghee 1kg|Eggs (Dozen)|Dishwashing Liquid 500ml|Chana Daal 1kg|Men's Embroidered Kurta|Women's Printed Kurti|Fresh Milk 1L|Vermicelli (Sewaiyan) 400g|Yogurt (Dahi) 1kg|Men's Cotton Socks (3 Pairs)": {
+   "choice": 0,
+   "confidence": "high"
+  },
+  "چھتری :: Women's Lawn Suit 3-Piece|Red Chilli Powder 200g|Black Tea 950g|Sunflower Cooking Oil 5L|Men's Waistcoat|Wool Shawl|Kids' Shalwar Kameez|Men's Cotton Shalwar Kameez|Men's Embroidered Kurta|Men's Cotton Socks (3 Pairs)|Masoor Daal 1kg|Women's Cigarette Pants": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "chai meethi karne wali cheez :: Sugar 1kg|Kids' Shalwar Kameez|Chiffon Dupatta|Masoor Daal 1kg|Moong Daal 1kg|Peshawari Chappal|Chana Daal 1kg|Wheat Flour (Atta) 10kg|Desi Ghee 1kg|Gram Flour (Besan) 1kg|Yogurt (Dahi) 1kg|Black Tea 950g|Butter 200g|Sandwich Bread Large|Men's Embroidered Kurta|Men's Cotton Shalwar Kameez|Women's Printed Kurti|Vermicelli (Sewaiyan) 400g|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "khana namkeen karne wali cheez :: Iodized Salt 800g|Butter 200g|Chana Daal 1kg|Kids' Shalwar Kameez|Moong Daal 1kg|Masoor Daal 1kg|Men's Embroidered Kurta|Peshawari Chappal|Women's Printed Kurti|Chiffon Dupatta|Women's Khussa|Turmeric Powder 200g|Men's Cotton Shalwar Kameez|Desi Ghee 1kg|Dishwashing Liquid 500ml|Washing Powder 1kg|Red Chilli Powder 200g|Bath Soap": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "toast pe lagane wali cheez :: Butter 200g|Sandwich Bread Large|Sugar 1kg|Desi Ghee 1kg|Tomato Ketchup 800g|Black Tea 950g|Masoor Daal 1kg|Moong Daal 1kg|Chana Daal 1kg|Yogurt (Dahi) 1kg|Wheat Flour (Atta) 10kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "aansu lane wali sabzi :: Onions 1kg|Garlic 250g|Chana Daal 1kg|Moong Daal 1kg|Kids' Shalwar Kameez|Vermicelli (Sewaiyan) 400g|Women's Khussa|Masoor Daal 1kg|Peshawari Chappal|Chiffon Dupatta|Basmati Rice 5kg|Men's Embroidered Kurta|White Chickpeas (Kabuli Chana) 1kg|Turmeric Powder 200g|Potatoes 1kg|Tomatoes 1kg|Tomato Ketchup 800g|Gram Flour (Besan) 1kg|Sunflower Cooking Oil 5L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "fries banane wali sabzi :: Potatoes 1kg|Butter 200g|Moong Daal 1kg|Gram Flour (Besan) 1kg|White Chickpeas (Kabuli Chana) 1kg|Desi Ghee 1kg|Chana Daal 1kg|Sugar 1kg|Wheat Flour (Atta) 10kg|Garlic 250g|Yogurt (Dahi) 1kg|Basmati Rice 5kg|Vermicelli (Sewaiyan) 400g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "salad wali laal sabzi :: Vermicelli (Sewaiyan) 400g|Onions 1kg|Tomatoes 1kg|White Chickpeas (Kabuli Chana) 1kg|Moong Daal 1kg|Chana Daal 1kg|Basmati Rice 5kg|Yogurt (Dahi) 1kg|Garlic 250g|Wheat Flour (Atta) 10kg|Gram Flour (Besan) 1kg|Sugar 1kg|Potatoes 1kg|Red Chilli Powder 200g|Tomato Ketchup 800g": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "raita banane ke liye :: Chiffon Dupatta|Chana Daal 1kg|Butter 200g|Moong Daal 1kg|Turmeric Powder 200g|Masoor Daal 1kg|Potatoes 1kg|Gram Flour (Besan) 1kg|Women's Khussa|Desi Ghee 1kg|Kids' Shalwar Kameez|White Chickpeas (Kabuli Chana) 1kg|Red Chilli Powder 200g|Sugar 1kg|Wheat Flour (Atta) 10kg|Women's Printed Kurti|Wool Shawl|Dishwashing Liquid 500ml": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "cholay banane wale :: White Chickpeas (Kabuli Chana) 1kg|Gram Flour (Besan) 1kg|Moong Daal 1kg|Butter 200g|Chana Daal 1kg|Desi Ghee 1kg|Vermicelli (Sewaiyan) 400g|Potatoes 1kg|Wheat Flour (Atta) 10kg|Sunflower Cooking Oil 5L|Masoor Daal 1kg|Sugar 1kg|Garlic 250g|Onions 1kg|Tomato Ketchup 800g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "burger pe dalne wali laal sauce :: Butter 200g|Tomato Ketchup 800g|Sandwich Bread Large|Vermicelli (Sewaiyan) 400g|Sugar 1kg|Gram Flour (Besan) 1kg|Desi Ghee 1kg|Yogurt (Dahi) 1kg|Wheat Flour (Atta) 10kg|White Chickpeas (Kabuli Chana) 1kg|Red Chilli Powder 200g|Onions 1kg|Tomatoes 1kg": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "nahane wali tikki :: Bath Soap|Dishwashing Liquid 500ml|Masoor Daal 1kg|Kids' Shalwar Kameez|Chiffon Dupatta|Women's Printed Kurti|Peshawari Chappal|Moong Daal 1kg|Women's Cigarette Pants|Iodized Salt 800g|Men's Cotton Shalwar Kameez|Butter 200g|Men's Waistcoat|Women's Khussa|Wool Shawl|Vermicelli (Sewaiyan) 400g|Yogurt (Dahi) 1kg|Sugar 1kg|Washing Powder 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "mardana karhai wali kameez :: Men's Embroidered Kurta|Kids' Shalwar Kameez|Women's Khussa|Men's Cotton Shalwar Kameez|Moong Daal 1kg|Chiffon Dupatta|Chana Daal 1kg|Men's Waistcoat|White Chickpeas (Kabuli Chana) 1kg|Masoor Daal 1kg|Peshawari Chappal|Women's Printed Kurti|Wool Shawl|Women's Lawn Suit 3-Piece": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "larkiyon ka chota top :: Turmeric Powder 200g|Women's Printed Kurti|Women's Khussa|Women's Cigarette Pants|Garlic 250g|Vermicelli (Sewaiyan) 400g|Kids' Shalwar Kameez|Black Tea 950g|Moong Daal 1kg|Red Chilli Powder 200g|Desi Ghee 1kg|White Chickpeas (Kabuli Chana) 1kg|Masoor Daal 1kg|Men's Waistcoat|Chiffon Dupatta|Women's Lawn Suit 3-Piece|Men's Cotton Socks (3 Pairs)": {
+   "choice": 2,
+   "confidence": "high"
+  },
+  "dulhan ki karhai wali jooti :: Men's Embroidered Kurta|Kids' Shalwar Kameez|Women's Khussa|Men's Cotton Shalwar Kameez|Masoor Daal 1kg|Women's Lawn Suit 3-Piece|Chiffon Dupatta|Moong Daal 1kg|Women's Printed Kurti|Men's Waistcoat|Fresh Milk 1L|Yogurt (Dahi) 1kg|White Chickpeas (Kabuli Chana) 1kg|Chana Daal 1kg|Black Tea 950g|Sandwich Bread Large|Peshawari Chappal|Washing Powder 1kg": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "bachay ka eid ka jora :: Chana Daal 1kg|Moong Daal 1kg|Kids' Shalwar Kameez|Masoor Daal 1kg|Chiffon Dupatta|Women's Khussa|Men's Embroidered Kurta|Black Tea 950g|Peshawari Chappal|Fresh Milk 1L|Eggs (Dozen)|Men's Waistcoat|Women's Lawn Suit 3-Piece|Wool Shawl|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "jooton ke andar pehnne wale :: Men's Cotton Socks (3 Pairs)|Masoor Daal 1kg|Women's Khussa|Moong Daal 1kg|Women's Cigarette Pants|Men's Waistcoat|Kids' Shalwar Kameez|Chiffon Dupatta|Peshawari Chappal|Men's Cotton Shalwar Kameez|Chana Daal 1kg|Men's Embroidered Kurta|Wool Shawl|Black Tea 950g": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "ladies tang trouser :: Women's Khussa|Chiffon Dupatta|Women's Printed Kurti|Women's Cigarette Pants|Kids' Shalwar Kameez|Women's Lawn Suit 3-Piece|Men's Cotton Shalwar Kameez|Peshawari Chappal|Men's Embroidered Kurta|White Chickpeas (Kabuli Chana) 1kg": {
+   "choice": 4,
+   "confidence": "high"
+  },
+  "kapray saaf karne wala powder :: Washing Powder 1kg|Turmeric Powder 200g|Dishwashing Liquid 500ml|Red Chilli Powder 200g|Butter 200g|Desi Ghee 1kg|Bath Soap|Black Tea 950g|Tomato Ketchup 800g|Vermicelli (Sewaiyan) 400g|Sugar 1kg|Iodized Salt 800g|Men's Cotton Shalwar Kameez|Fresh Milk 1L": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "tez khushboo wali sabzi tarkay ke liye :: Kids' Shalwar Kameez|Moong Daal 1kg|Vermicelli (Sewaiyan) 400g|Masoor Daal 1kg|Chana Daal 1kg|Women's Khussa|Chiffon Dupatta|Turmeric Powder 200g|Red Chilli Powder 200g|Garlic 250g|Peshawari Chappal|Women's Printed Kurti|White Chickpeas (Kabuli Chana) 1kg|Men's Embroidered Kurta|Potatoes 1kg|Men's Cotton Shalwar Kameez|Gram Flour (Besan) 1kg|Sunflower Cooking Oil 5L": {
+   "choice": 10,
+   "confidence": "high"
+  },
+  "halwa banane wali daal :: Moong Daal 1kg|Basmati Rice 5kg|Chana Daal 1kg|Potatoes 1kg|White Chickpeas (Kabuli Chana) 1kg|Onions 1kg|Vermicelli (Sewaiyan) 400g|Gram Flour (Besan) 1kg|Butter 200g|Turmeric Powder 200g|Wheat Flour (Atta) 10kg|Desi Ghee 1kg|Sugar 1kg|Masoor Daal 1kg": {
+   "choice": 3,
+   "confidence": "high"
+  },
+  "shadi pe kurtay ke upar pehnne wali jacket :: Men's Waistcoat|Men's Embroidered Kurta|Men's Cotton Shalwar Kameez|Kids' Shalwar Kameez|Women's Lawn Suit 3-Piece|Women's Cigarette Pants|Wool Shawl|Women's Khussa|Men's Cotton Socks (3 Pairs)|Peshawari Chappal|Chiffon Dupatta|Masoor Daal 1kg": {
+   "choice": 1,
+   "confidence": "high"
+  },
+  "sar dard ki goli :: Men's Waistcoat|Chiffon Dupatta|Moong Daal 1kg|Wool Shawl|Masoor Daal 1kg|Butter 200g|Desi Ghee 1kg|Sandwich Bread Large|Kids' Shalwar Kameez|Red Chilli Powder 200g|Black Tea 950g|Garlic 250g|Vermicelli (Sewaiyan) 400g|Yogurt (Dahi) 1kg|Onions 1kg|Men's Cotton Socks (3 Pairs)|Tomatoes 1kg|Turmeric Powder 200g": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "taazi machli :: Chiffon Dupatta|Chana Daal 1kg|Kids' Shalwar Kameez|Men's Embroidered Kurta|Black Tea 950g|Masoor Daal 1kg|Moong Daal 1kg|Yogurt (Dahi) 1kg|Wool Shawl|Men's Cotton Shalwar Kameez|Vermicelli (Sewaiyan) 400g|White Chickpeas (Kabuli Chana) 1kg|Butter 200g|Potatoes 1kg|Tomatoes 1kg|Sandwich Bread Large|Fresh Milk 1L|Iodized Salt 800g": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "bachon ke diaper :: Women's Cigarette Pants|Men's Waistcoat|Peshawari Chappal|Yogurt (Dahi) 1kg|Women's Lawn Suit 3-Piece|Kids' Shalwar Kameez|Desi Ghee 1kg|Masoor Daal 1kg|Fresh Milk 1L|Women's Khussa|Eggs (Dozen)|Washing Powder 1kg": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "thandi cold drink :: Black Tea 950g|Fresh Milk 1L|Butter 200g|Yogurt (Dahi) 1kg|Desi Ghee 1kg|Men's Waistcoat|Red Chilli Powder 200g|Masoor Daal 1kg|Moong Daal 1kg|Sugar 1kg|Washing Powder 1kg|Women's Cigarette Pants": {
+   "choice": 0,
+   "confidence": "low"
+  },
+  "bijli ka bulb :: Moong Daal 1kg|Potatoes 1kg|Garlic 250g|Chana Daal 1kg|Tomatoes 1kg|Turmeric Powder 200g|Vermicelli (Sewaiyan) 400g|Kids' Shalwar Kameez|Masoor Daal 1kg|Desi Ghee 1kg|Onions 1kg|Dishwashing Liquid 500ml|Tomato Ketchup 800g|Red Chilli Powder 200g|Black Tea 950g|Sunflower Cooking Oil 5L": {
+   "choice": 3,
+   "confidence": "high"
+  }
  }
 }

@@ -1,0 +1,1427 @@
+[
+ {
+  "id": "en-b01",
+  "lang": "en",
+  "query": "sweetener for tea",
+  "expected": "G02",
+  "english": "tea sweetener",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "clarify",
+   "got": "G12",
+   "v": 0.47558748722076416
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G02",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b02",
+  "lang": "en",
+  "query": "something to make food salty",
+  "expected": "G11",
+  "english": "salt",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "matched",
+   "got": "G11",
+   "v": 0.6357243657112122
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G11",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b03",
+  "lang": "en",
+  "query": "spread for toast",
+  "expected": "G16",
+  "english": "spread for toast",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "clarify",
+   "got": "G15",
+   "v": 0.41652852296829224
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G16",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b04",
+  "lang": "en",
+  "query": "vegetable that makes you cry",
+  "expected": "G18",
+  "english": "onion",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "matched",
+   "got": "G18",
+   "v": 0.5898323655128479
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G18",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b05",
+  "lang": "en",
+  "query": "vegetable for making french fries",
+  "expected": "G19",
+  "english": "French fry potato",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "clarify",
+   "got": "G19",
+   "v": 0.5284466743469238
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G19",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b06",
+  "lang": "en",
+  "query": "juicy red vegetable for salad",
+  "expected": "G20",
+  "english": "red tomato",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "G20",
+   "v": 0.6808993220329285
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G20",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b07",
+  "lang": "en",
+  "query": "strong smelling cloves for cooking",
+  "expected": "G21",
+  "english": "Strong Smelling Cloves",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "clarify",
+   "got": "G10",
+   "v": 0.42051923274993896
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b08",
+  "lang": "en",
+  "query": "legumes for making hummus",
+  "expected": "G23",
+  "english": "chickpeas",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "matched",
+   "got": "G23",
+   "v": 0.6088020205497742
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G23",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b09",
+  "lang": "en",
+  "query": "red sauce for fries",
+  "expected": "G25",
+  "english": "red sauce for fries",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "none",
+   "got": "G25",
+   "v": 0.37588053941726685
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G25",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b10",
+  "lang": "en",
+  "query": "bar for washing hands and body",
+  "expected": "G28",
+  "english": "Hand and body washing bar",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "clarify",
+   "got": "G27",
+   "v": 0.45587992668151855
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G28",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b11",
+  "lang": "en",
+  "query": "fancy shirt for men for eid",
+  "expected": "C04",
+  "english": "Mens Fancy Shirt",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "clarify",
+   "got": "C08",
+   "v": 0.46704986691474915
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C04",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b12",
+  "lang": "en",
+  "query": "short top for girls",
+  "expected": "C05",
+  "english": "short top for girls",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "none",
+   "got": "C12",
+   "v": 0.36221110820770264
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C05",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b13",
+  "lang": "en",
+  "query": "flat traditional shoes for ladies",
+  "expected": "C07",
+  "english": "flat traditional ladies shoes",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "C07",
+   "v": 0.6770868301391602
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C07",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b14",
+  "lang": "en",
+  "query": "traditional outfit for a small boy",
+  "expected": "C10",
+  "english": "traditional boy outfit",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "C10",
+   "v": 0.5930440425872803
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C10",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b15",
+  "lang": "en",
+  "query": "something to wear inside shoes",
+  "expected": "C11",
+  "english": "shoe liner",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "clarify",
+   "got": "C07",
+   "v": 0.4508817195892334
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C11",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b16",
+  "lang": "en",
+  "query": "slim trousers for ladies",
+  "expected": "C12",
+  "english": "ladies slim trousers",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "C12",
+   "v": 0.6154189109802246
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C12",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b17",
+  "lang": "en",
+  "query": "liquid soap for plates",
+  "expected": "G27",
+  "english": "Liquid dish soap",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "G27",
+   "v": 0.6301928758621216
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G27",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b18",
+  "lang": "en",
+  "query": "breakfast loaf",
+  "expected": "G15",
+  "english": "breakfast loaf",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "clarify",
+   "got": "G03",
+   "v": 0.47573405504226685
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G15",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b19",
+  "lang": "en",
+  "query": "three piece summer dress for women",
+  "expected": "C02",
+  "english": "womens three piece summer dress",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "C02",
+   "v": 0.7215840816497803
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C02",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b20",
+  "lang": "en",
+  "query": "leather footwear for men",
+  "expected": "C06",
+  "english": "men leather footwear",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "C08",
+   "v": 0.5661312937736511
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C06",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b21",
+  "lang": "en",
+  "query": "cough syrup",
+  "expected": "none",
+  "english": "cough syrup",
+  "listed": false,
+  "n": 10,
+  "score": {
+   "status": "none",
+   "got": "G02",
+   "v": 0.2972817122936249
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b22",
+  "lang": "en",
+  "query": "phone charger",
+  "expected": "none",
+  "english": "Phone charger",
+  "listed": false,
+  "n": 10,
+  "score": {
+   "status": "none",
+   "got": "G20",
+   "v": 0.1943173110485077
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b23",
+  "lang": "en",
+  "query": "fish fillet",
+  "expected": "none",
+  "english": "Fish Fillet",
+  "listed": false,
+  "n": 10,
+  "score": {
+   "status": "none",
+   "got": "G23",
+   "v": 0.2818392515182495
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b24",
+  "lang": "en",
+  "query": "baby diapers",
+  "expected": "none",
+  "english": "Baby Diapers",
+  "listed": false,
+  "n": 10,
+  "score": {
+   "status": "none",
+   "got": "C12",
+   "v": 0.31693243980407715
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "en-b25",
+  "lang": "en",
+  "query": "school bag",
+  "expected": "none",
+  "english": "school bag",
+  "listed": false,
+  "n": 10,
+  "score": {
+   "status": "none",
+   "got": "C10",
+   "v": 0.38361358642578125
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b01",
+  "lang": "ur",
+  "query": "چائے میں ڈالنے والی مٹھاس",
+  "expected": "G02",
+  "english": "Tea sweetener",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "G12",
+   "v": 0.6319087743759155
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G02",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b02",
+  "lang": "ur",
+  "query": "کھانا نمکین کرنے والی چیز",
+  "expected": "G11",
+  "english": "Table salt",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "matched",
+   "got": "G11",
+   "v": 0.701716423034668
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G11",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b03",
+  "lang": "ur",
+  "query": "توس پر لگانے والی چیز",
+  "expected": "G16",
+  "english": "Toast spread",
+  "listed": true,
+  "n": 18,
+  "score": {
+   "status": "clarify",
+   "got": "G15",
+   "v": 0.41063153743743896
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G16",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b04",
+  "lang": "ur",
+  "query": "کاٹنے پر رلانے والی سبزی",
+  "expected": "G18",
+  "english": "Onion",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "G18",
+   "v": 0.5783641338348389
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G18",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b05",
+  "lang": "ur",
+  "query": "چپس بنانے والی سبزی",
+  "expected": "G19",
+  "english": "vegetable chips maker",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "G24",
+   "v": 0.5861709117889404
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G19",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b06",
+  "lang": "ur",
+  "query": "سلاد کی لال سبزی",
+  "expected": "G20",
+  "english": "Red salad vegetable",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "matched",
+   "got": "G18",
+   "v": 0.5719035267829895
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G20",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b07",
+  "lang": "ur",
+  "query": "رائتہ بنانے والی چیز",
+  "expected": "G17",
+  "english": "Raita seasoning",
+  "listed": false,
+  "n": 17,
+  "score": {
+   "status": "none",
+   "got": "G07",
+   "v": 0.323138028383255
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b08",
+  "lang": "ur",
+  "query": "حلوہ بنانے والی دال",
+  "expected": "G06",
+  "english": "Halwa dal",
+  "listed": true,
+  "n": 16,
+  "score": {
+   "status": "clarify",
+   "got": "G08",
+   "v": 0.4503302574157715
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G06",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b09",
+  "lang": "ur",
+  "query": "فرائز کے ساتھ والی لال چٹنی",
+  "expected": "G25",
+  "english": "Red sauce for fries",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "clarify",
+   "got": "G09",
+   "v": 0.43532848358154297
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G25",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b10",
+  "lang": "ur",
+  "query": "نہانے والی ٹکیہ",
+  "expected": "G28",
+  "english": "Bath soap",
+  "listed": true,
+  "n": 20,
+  "score": {
+   "status": "matched",
+   "got": "G28",
+   "v": 0.7029409408569336
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G28",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b11",
+  "lang": "ur",
+  "query": "عید کے لیے مردانہ کڑھائی والی قمیض",
+  "expected": "C04",
+  "english": "Mens Embroidered Shirt",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "C04",
+   "v": 0.6158620119094849
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C04",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b12",
+  "lang": "ur",
+  "query": "لڑکیوں کی چھوٹی قمیض",
+  "expected": "C05",
+  "english": "Girls Small Shirt",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "clarify",
+   "got": "C10",
+   "v": 0.4912303686141968
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C05",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b13",
+  "lang": "ur",
+  "query": "دلہن کی کڑھائی والی جوتی",
+  "expected": "C07",
+  "english": "Bridal Embroidered Jutti",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "clarify",
+   "got": "C07",
+   "v": 0.4725469946861267
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C07",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b14",
+  "lang": "ur",
+  "query": "بچوں کا سوٹ",
+  "expected": "C10",
+  "english": "Kids suit",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "C10",
+   "v": 0.6734822988510132
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C10",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b15",
+  "lang": "ur",
+  "query": "جوتوں کے اندر پہننے والی چیز",
+  "expected": "C11",
+  "english": "Shoe insoles",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "clarify",
+   "got": "C07",
+   "v": 0.49949637055397034
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C11",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b16",
+  "lang": "ur",
+  "query": "زنانہ پتلون",
+  "expected": "C12",
+  "english": "Women trousers",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "C07",
+   "v": 0.6115756034851074
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C12",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b17",
+  "lang": "ur",
+  "query": "کرتے کے اوپر پہننے والی جیکٹ",
+  "expected": "C08",
+  "english": "Wastcoat",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "matched",
+   "got": "C08",
+   "v": 0.6297841668128967
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C08",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b18",
+  "lang": "ur",
+  "query": "مردانہ چمڑے کے سینڈل",
+  "expected": "C06",
+  "english": "Mens leather sandals",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "matched",
+   "got": "C08",
+   "v": 0.611639142036438
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C06",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b19",
+  "lang": "ur",
+  "query": "ناشتے کے سلائس",
+  "expected": "G15",
+  "english": "Breakfast slices",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "clarify",
+   "got": "G16",
+   "v": 0.4716963469982147
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G15",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b20",
+  "lang": "ur",
+  "query": "کھچڑی والی دال",
+  "expected": "G08",
+  "english": "Khichdi lentils",
+  "listed": true,
+  "n": 16,
+  "score": {
+   "status": "matched",
+   "got": "G08",
+   "v": 0.5507367849349976
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G08",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b21",
+  "lang": "ur",
+  "query": "بخار کی دوا",
+  "expected": "none",
+  "english": "Fever medicine",
+  "listed": false,
+  "n": 12,
+  "score": {
+   "status": "none",
+   "got": "G09",
+   "v": 0.25497686862945557
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b22",
+  "lang": "ur",
+  "query": "مرغی کا گوشت",
+  "expected": "none",
+  "english": "Chicken meat",
+  "listed": false,
+  "n": 12,
+  "score": {
+   "status": "clarify",
+   "got": "G23",
+   "v": 0.4922264814376831
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b23",
+  "lang": "ur",
+  "query": "موبائل کا کور",
+  "expected": "none",
+  "english": "Mobile cover",
+  "listed": false,
+  "n": 15,
+  "score": {
+   "status": "none",
+   "got": "C03",
+   "v": 0.25519075989723206
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b24",
+  "lang": "ur",
+  "query": "سیب کا رس",
+  "expected": "none",
+  "english": "Apple juice",
+  "listed": false,
+  "n": 17,
+  "score": {
+   "status": "none",
+   "got": "G19",
+   "v": 0.30450308322906494
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ur-b25",
+  "lang": "ur",
+  "query": "چھتری",
+  "expected": "none",
+  "english": "Umbrella",
+  "listed": false,
+  "n": 12,
+  "score": {
+   "status": "none",
+   "got": "C02",
+   "v": 0.20720446109771729
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b01",
+  "lang": "ru",
+  "query": "chai meethi karne wali cheez",
+  "expected": "G02",
+  "english": "sugar",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "matched",
+   "got": "G02",
+   "v": 0.6356155276298523
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G02",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b02",
+  "lang": "ru",
+  "query": "khana namkeen karne wali cheez",
+  "expected": "G11",
+  "english": "Salt",
+  "listed": true,
+  "n": 18,
+  "score": {
+   "status": "matched",
+   "got": "G11",
+   "v": 0.6358048915863037
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G11",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b03",
+  "lang": "ru",
+  "query": "toast pe lagane wali cheez",
+  "expected": "G16",
+  "english": "Spread for toast",
+  "listed": true,
+  "n": 11,
+  "score": {
+   "status": "clarify",
+   "got": "G16",
+   "v": 0.47591257095336914
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G16",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b04",
+  "lang": "ru",
+  "query": "aansu lane wali sabzi",
+  "expected": "G18",
+  "english": "onion",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "matched",
+   "got": "G18",
+   "v": 0.5898323655128479
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G18",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b05",
+  "lang": "ru",
+  "query": "fries banane wali sabzi",
+  "expected": "G19",
+  "english": "Potato",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "matched",
+   "got": "G19",
+   "v": 0.65766441822052
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G19",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b06",
+  "lang": "ru",
+  "query": "salad wali laal sabzi",
+  "expected": "G20",
+  "english": "red salad vegetable",
+  "listed": true,
+  "n": 15,
+  "score": {
+   "status": "matched",
+   "got": "G24",
+   "v": 0.5832099914550781
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G20",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b07",
+  "lang": "ru",
+  "query": "raita banane ke liye",
+  "expected": "G17",
+  "english": "Raita Masala",
+  "listed": false,
+  "n": 18,
+  "score": {
+   "status": "clarify",
+   "got": "C03",
+   "v": 0.42550939321517944
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b08",
+  "lang": "ru",
+  "query": "cholay banane wale",
+  "expected": "G23",
+  "english": "Chickpeas maker",
+  "listed": true,
+  "n": 15,
+  "score": {
+   "status": "clarify",
+   "got": "G23",
+   "v": 0.48989981412887573
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G23",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b09",
+  "lang": "ru",
+  "query": "burger pe dalne wali laal sauce",
+  "expected": "G25",
+  "english": "Burger red sauce",
+  "listed": true,
+  "n": 13,
+  "score": {
+   "status": "clarify",
+   "got": "G16",
+   "v": 0.47834765911102295
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G25",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b10",
+  "lang": "ru",
+  "query": "nahane wali tikki",
+  "expected": "G28",
+  "english": "Soap bar",
+  "listed": true,
+  "n": 19,
+  "score": {
+   "status": "matched",
+   "got": "G28",
+   "v": 0.6631686687469482
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G28",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b11",
+  "lang": "ru",
+  "query": "mardana karhai wali kameez",
+  "expected": "C04",
+  "english": "Mens Embroidered Kameez",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "clarify",
+   "got": "C04",
+   "v": 0.5483505129814148
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C04",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b12",
+  "lang": "ru",
+  "query": "larkiyon ka chota top",
+  "expected": "C05",
+  "english": "Girls short top",
+  "listed": true,
+  "n": 17,
+  "score": {
+   "status": "none",
+   "got": "G10",
+   "v": 0.3716651201248169
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C05",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b13",
+  "lang": "ru",
+  "query": "dulhan ki karhai wali jooti",
+  "expected": "C07",
+  "english": "Bridal Embroidered Jooti",
+  "listed": true,
+  "n": 18,
+  "score": {
+   "status": "clarify",
+   "got": "C04",
+   "v": 0.45083439350128174
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C07",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b14",
+  "lang": "ru",
+  "query": "bachay ka eid ka jora",
+  "expected": "C10",
+  "english": "Children Eid Outfit",
+  "listed": true,
+  "n": 15,
+  "score": {
+   "status": "clarify",
+   "got": "G06",
+   "v": 0.4819416403770447
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C10",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b15",
+  "lang": "ru",
+  "query": "jooton ke andar pehnne wale",
+  "expected": "C11",
+  "english": "Socks",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "clarify",
+   "got": "C11",
+   "v": 0.5117822885513306
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C11",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b16",
+  "lang": "ru",
+  "query": "ladies tang trouser",
+  "expected": "C12",
+  "english": "Ladies Tang Trouser",
+  "listed": true,
+  "n": 10,
+  "score": {
+   "status": "clarify",
+   "got": "C07",
+   "v": 0.5395551919937134
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C12",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b17",
+  "lang": "ru",
+  "query": "kapray saaf karne wala powder",
+  "expected": "G26",
+  "english": "Washing powder",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "matched",
+   "got": "G26",
+   "v": 0.7572749257087708
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G26",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b18",
+  "lang": "ru",
+  "query": "tez khushboo wali sabzi tarkay ke liye",
+  "expected": "G21",
+  "english": "Vegetable for Tadka with Strong Aroma",
+  "listed": true,
+  "n": 18,
+  "score": {
+   "status": "clarify",
+   "got": "C10",
+   "v": 0.46541911363601685
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G21",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b19",
+  "lang": "ru",
+  "query": "halwa banane wali daal",
+  "expected": "G06",
+  "english": "split yellow peas for halwa",
+  "listed": true,
+  "n": 14,
+  "score": {
+   "status": "matched",
+   "got": "G08",
+   "v": 0.5521380305290222
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G06",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b20",
+  "lang": "ru",
+  "query": "shadi pe kurtay ke upar pehnne wali jacket",
+  "expected": "C08",
+  "english": "wedding jacket for kurta",
+  "listed": true,
+  "n": 12,
+  "score": {
+   "status": "clarify",
+   "got": "C08",
+   "v": 0.54254150390625
+  },
+  "choice": {
+   "status": "matched",
+   "got": "C08",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b21",
+  "lang": "ru",
+  "query": "sar dard ki goli",
+  "expected": "none",
+  "english": "Headache pills",
+  "listed": false,
+  "n": 18,
+  "score": {
+   "status": "none",
+   "got": "C08",
+   "v": 0.3470528721809387
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b22",
+  "lang": "ru",
+  "query": "taazi machli",
+  "expected": "none",
+  "english": "Fresh Fish",
+  "listed": false,
+  "n": 18,
+  "score": {
+   "status": "clarify",
+   "got": "C03",
+   "v": 0.43889695405960083
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b23",
+  "lang": "ru",
+  "query": "bachon ke diaper",
+  "expected": "none",
+  "english": "Baby Diapers",
+  "listed": false,
+  "n": 12,
+  "score": {
+   "status": "none",
+   "got": "C12",
+   "v": 0.31497377157211304
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b24",
+  "lang": "ru",
+  "query": "thandi cold drink",
+  "expected": "none",
+  "english": "Cold drink",
+  "listed": false,
+  "n": 12,
+  "score": {
+   "status": "none",
+   "got": "G12",
+   "v": 0.350384920835495
+  },
+  "choice": {
+   "status": "none",
+   "got": "none",
+   "by": "ai"
+  }
+ },
+ {
+  "id": "ru-b25",
+  "lang": "ru",
+  "query": "bijli ka bulb",
+  "expected": "none",
+  "english": "Electric Bulb",
+  "listed": false,
+  "n": 16,
+  "score": {
+   "status": "clarify",
+   "got": "G08",
+   "v": 0.4469146728515625
+  },
+  "choice": {
+   "status": "matched",
+   "got": "G21",
+   "by": "ai"
+  }
+ }
+]

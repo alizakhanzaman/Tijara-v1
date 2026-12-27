@@ -666,6 +666,73 @@ def translate_mention(body: TranslateMentionRequest):
     )
 
 
+class ChoiceCandidate(BaseModel):
+    product_name: str = Field(..., min_length=1)
+    category: str = ""
+    description: str = ""
+
+
+class ChooseProductRequest(BaseModel):
+    mention: str = Field(..., min_length=1)
+    candidates: list[ChoiceCandidate] = Field(..., min_length=1, max_length=20)
+
+
+class ChooseProductResponse(BaseModel):
+    choice: int  # 1-based position in `candidates`; 0 = none of them
+    confidence: str  # "high" | "low"
+    model: str
+
+
+# P-8 (NF-10 / FR-42). The embedder finds products in the right area but confuses
+# neighbours (wheat flour / gram flour, butter / ghee). Gemini picks among them.
+CHOOSE_PRODUCT_PROMPT = (
+    "You help at a small Pakistani shop. A customer asked for a product in words the "
+    "shop's search did not recognise. The words may be English, Urdu script or Roman "
+    "Urdu, may be misspelled, and may describe the product or its use instead of "
+    "naming it.\n"
+    "Below are the closest products from the shop's catalogue. Decide which ONE the "
+    "customer means, using everyday knowledge of how products are named and used in "
+    "Pakistan.\n"
+    "Rules:\n"
+    "- Being similar or in the same category is not enough: the product must be what "
+    "the customer asked for.\n"
+    "- If the shop does not have it in this list, answer 0.\n"
+    '- confidence is "high" only if a shopkeeper would hand this product over without '
+    "asking; if another product in the list fits almost as well, or you are unsure, "
+    'pick the likeliest and use "low".\n'
+    'Return JSON only: {"choice": <number, or 0>, "confidence": "high" or "low"}\n'
+)
+
+
+@app.post("/choose-product", response_model=ChooseProductResponse)
+def choose_product(body: ChooseProductRequest):
+    """Pick the product a mention means from the closest semantic matches (P-8).
+    Not available in AI_STUB_MODE: Node then keeps the score thresholds."""
+    if _stub_enabled():
+        raise HTTPException(status_code=503, detail="choose-product needs Gemini.")
+    lines = "\n".join(
+        f"{i}. {c.product_name} | {c.category} | {c.description[:160]}"
+        for i, c in enumerate(body.candidates, 1)
+    )
+    data = _gemini_json(
+        CHOOSE_PRODUCT_PROMPT
+        + f"Customer's words: {_json.dumps(body.mention.strip(), ensure_ascii=False)}\n"
+        + f"Products:\n{lines}"
+    )
+    try:
+        choice = int(data.get("choice"))
+    except (TypeError, ValueError):
+        choice = -1
+    if not 0 <= choice <= len(body.candidates):
+        raise HTTPException(status_code=502, detail="Gemini chose no listed product.")
+    confidence = "high" if str(data.get("confidence")).lower() == "high" else "low"
+    return ChooseProductResponse(
+        choice=choice,
+        confidence=confidence,
+        model=os.getenv("GEMINI_MODEL", DEFAULT_MODEL),
+    )
+
+
 class RebuildProduct(BaseModel):
     product_id: str
     text: str

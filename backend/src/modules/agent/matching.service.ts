@@ -2,7 +2,12 @@ import { env } from "../../config/env.ts";
 import { prisma } from "../../lib/prisma.ts";
 import { fuzzyWordMatch, normalizeText } from "../knowledge/knowledge.matching.ts";
 import { effectivePrice, isDiscountLive } from "../product/pricing.ts";
-import { matchProductSemantic, rebuildSemanticIndex, translateMention } from "./agent.aiClient.ts";
+import {
+  chooseProduct,
+  matchProductSemantic,
+  rebuildSemanticIndex,
+  translateMention,
+} from "./agent.aiClient.ts";
 import { normalizeUnit, resolveFulfillment } from "./units.ts";
 
 // "needs_variant" (Module 4) — the mention resolved to a variant PARENT but the
@@ -434,6 +439,8 @@ export interface SemanticSearchResult {
   matches: { product_id: string; score: number }[];
   english: string | null;
   via: "original" | "english";
+  /** Products found by either query, best score first. */
+  candidates: { product_id: string; score: number }[];
 }
 
 /**
@@ -464,6 +471,7 @@ export async function semanticSearch(
     matches: original,
     english: english || null,
     via: "original",
+    candidates: original,
   };
   if (english && english.toLowerCase() !== mention.trim().toLowerCase()) {
     const translated = await semanticTop(retailerId, english, topN).catch(() => []);
@@ -472,13 +480,100 @@ export async function semanticSearch(
       result.matches = translated;
       result.via = "english";
     }
+    const best = new Map<string, number>();
+    for (const m of [...original, ...translated]) {
+      best.set(m.product_id, Math.max(m.score, best.get(m.product_id) ?? -1));
+    }
+    result.candidates = [...best]
+      .map(([product_id, score]) => ({ product_id, score }))
+      .sort((a, b) => b.score - a.score);
   }
   return result;
 }
 
-/** Tier 2 — returns the best {product_id, score} over original + English, or null. */
-async function tier2Match(retailerId: string, mention: string) {
-  return (await semanticSearch(retailerId, mention)).top;
+export interface Tier2Decision {
+  product_id: string | null;
+  score: number | null;
+  status: "matched" | "clarify" | "none";
+  decided_by: "score" | "ai";
+}
+
+/** The original rule: the top score against the accept / clarify thresholds. */
+export function decideByScore(r: SemanticSearchResult): Tier2Decision {
+  const score = r.top?.score ?? null;
+  const status =
+    score === null || score < env.MATCH_CLARIFY_THRESHOLD
+      ? "none"
+      : score >= env.MATCH_ACCEPT_THRESHOLD
+        ? "matched"
+        : "clarify";
+  return { product_id: r.top?.product_id ?? null, score, status, decided_by: "score" };
+}
+
+let productChooser: typeof chooseProduct = chooseProduct;
+
+/** Swap the P-8 chooser (tests and the accuracy evaluation). `null` restores it. */
+export function setProductChooser(fn: typeof chooseProduct | null) {
+  productChooser = fn ?? chooseProduct;
+}
+
+// How many products each search contributes to the choice.
+const CHOICE_TOP_N = 10;
+
+/**
+ * P-8 (NF-10): Gemini picks the product the mention means from the closest matches.
+ * Sure → matched, unsure → clarify ("did you mean X?"), not in the list → none.
+ * Best-effort: on any failure the score thresholds decide, as before.
+ */
+export async function decideByChoice(
+  retailerId: string,
+  mention: string,
+  r: SemanticSearchResult,
+): Promise<Tier2Decision> {
+  try {
+    const products = await prisma.product.findMany({
+      where: {
+        retailer_id: retailerId,
+        is_active: true,
+        product_id: { in: r.candidates.map((c) => c.product_id) },
+      },
+      select: { product_id: true, product_name: true, category: true, description: true },
+    });
+    const byId = new Map(products.map((p) => [p.product_id, p]));
+    const listed = r.candidates.filter((c) => byId.has(c.product_id));
+    if (listed.length === 0) return decideByScore(r);
+
+    const { choice, confidence } = await productChooser(
+      mention,
+      listed.map((c) => {
+        const p = byId.get(c.product_id)!;
+        return {
+          product_name: p.product_name,
+          category: p.category ?? "",
+          description: p.description ?? "",
+        };
+      }),
+    );
+    if (choice === 0) {
+      return { product_id: null, score: r.top?.score ?? null, status: "none", decided_by: "ai" };
+    }
+    const picked = listed[choice - 1];
+    if (!picked) return decideByScore(r);
+    return {
+      ...picked,
+      status: confidence === "high" ? "matched" : "clarify",
+      decided_by: "ai",
+    };
+  } catch {
+    return decideByScore(r);
+  }
+}
+
+/** Tier 2 — semantic search, then Gemini's choice when enabled, else the score. */
+async function tier2Match(retailerId: string, mention: string): Promise<Tier2Decision> {
+  if (!env.MATCH_AI_CHOICE) return decideByScore(await semanticSearch(retailerId, mention));
+  const found = await semanticSearch(retailerId, mention, CHOICE_TOP_N);
+  return decideByChoice(retailerId, mention, found);
 }
 
 // ---------------------------------------------------------------------------
@@ -816,19 +911,9 @@ export async function matchMention(
   }
 
   const top = await tier2Match(retailerId, mention);
-  if (!top) {
-    return { mention, quantity, status: "none", tier: 2, score: null, product: null };
-  }
-
-  const status: MatchStatus =
-    top.score >= env.MATCH_ACCEPT_THRESHOLD
-      ? "matched"
-      : top.score >= env.MATCH_CLARIFY_THRESHOLD
-        ? "clarify"
-        : "none";
-
-  if (status === "none") {
-    return { mention, quantity, status, tier: 2, score: top.score, product: null };
+  const status = top.status;
+  if (status === "none" || !top.product_id) {
+    return { mention, quantity, status: "none", tier: 2, score: top.score, product: null };
   }
 
   const product = await prisma.product.findFirst({
