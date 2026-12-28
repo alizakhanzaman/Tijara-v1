@@ -48,9 +48,15 @@ export interface DraftLine {
   original_price?: string;
   discount_percent?: number | null;
 }
+/** A confirmed order the draft's items will be added to once the customer says YES. */
+export interface AddToOrder {
+  order_id: string;
+  ref: string;
+}
 export interface DraftContent {
   items: DraftLine[];
   total: string;
+  add_to_order?: AddToOrder;
 }
 
 /** A draft line rendered for a reply. Appends the pack descriptor for packaged
@@ -120,6 +126,7 @@ export async function createDraftForMatches(params: {
   customerId: string;
   sessionId: string;
   matches: MentionMatch[];
+  addTo?: AddToOrder | null;
 }): Promise<DraftBuildResult> {
   const lines: DraftLine[] = [];
   const problems: string[] = [];
@@ -207,7 +214,11 @@ export async function createDraftForMatches(params: {
     return { draftId: null, draftedLineCount: 0, dispatchText: text, upsell };
   }
 
-  const content: DraftContent = { items: lines, total: sumTotal(lines) };
+  const content: DraftContent = {
+    items: lines,
+    total: sumTotal(lines),
+    ...(params.addTo ? { add_to_order: params.addTo } : {}),
+  };
   const draft = await prisma.draftOrder.create({
     data: {
       retailer_id: params.retailerId,
@@ -223,7 +234,7 @@ export async function createDraftForMatches(params: {
   return {
     draftId: draft.draft_id,
     draftedLineCount: lines.length,
-    dispatchText: composeDispatchText(content, problems, upsellText, orderRef(draft.draft_id)),
+    dispatchText: composeDispatchText(content, problems, upsellText, summaryRef(content, draft.draft_id)),
     upsell,
   };
 }
@@ -269,6 +280,11 @@ function problemLine(mm: MentionMatch): string {
   if (mm.status === "clarify" && mm.product) {
     return `• "${mm.mention}" — did you mean ${mm.product.product_name}? Not added yet.`;
   }
+  if (mm.status === "needs_variant" && mm.variant_context) {
+    const vc = mm.variant_context;
+    const opts = vc.missing_axes.map((a) => `${a}: ${(vc.options[a] ?? []).join(", ")}`).join("; ");
+    return `• ${vc.parent_name} — tell me which one (${opts}). Not added yet.`;
+  }
   return `• "${mm.mention}" — we don't stock that, not added.`;
 }
 
@@ -282,6 +298,16 @@ export function orderRef(draftId: string): string {
   return `#${draftId.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
 }
 
+/** The reference to show: the confirmed order's when the draft adds to one. */
+function summaryRef(content: DraftContent, draftId: string): string {
+  return content.add_to_order?.ref ?? orderRef(draftId);
+}
+function summaryHeading(content: DraftContent): string {
+  return content.add_to_order
+    ? `To add to your confirmed order ${content.add_to_order.ref}:`
+    : "Your order:";
+}
+
 function composeDispatchText(
   content: DraftContent,
   problems: string[],
@@ -289,11 +315,13 @@ function composeDispatchText(
   ref = "",
 ): string {
   const itemLines = content.items.map((l) => draftLineText(l));
-  let text = `Your order:\n${itemLines.join("\n")}\nTotal: Rs. ${content.total}`;
+  let text = `${summaryHeading(content)}\n${itemLines.join("\n")}\nTotal: Rs. ${content.total}`;
   if (problems.length) text += `\n\nNote:\n${problems.join("\n")}`;
   if (upsellText) text += `\n\n${upsellText}`;
   if (ref) text += `\n\nOrder ref: ${ref}`;
-  text += "\n\nReply YES to confirm, or tell me any changes.";
+  text += content.add_to_order
+    ? "\n\nReply YES to add it, or tell me any changes."
+    : "\n\nReply YES to confirm, or tell me any changes.";
   return text;
 }
 
@@ -340,8 +368,8 @@ export async function addProductToExistingDraft(
   return {
     draftId: draft.draft_id,
     dispatchText:
-      `Added ${addedName}! Your order:\n${itemLines.join("\n")}\n` +
-      `Total: Rs. ${content.total}\n\nOrder ref: ${orderRef(draft.draft_id)}\n\n` +
+      `Added ${addedName}! ${summaryHeading(content)}\n${itemLines.join("\n")}\n` +
+      `Total: Rs. ${content.total}\n\nOrder ref: ${summaryRef(content, draft.draft_id)}\n\n` +
       `Reply YES to confirm, or tell me any changes.`,
   };
 }
@@ -420,8 +448,8 @@ export async function addBundleToExistingDraft(
     ok: true,
     draftId: draft.draft_id,
     dispatchText:
-      `Added the ${bundle.bundle_name}! 🎁 Your order:\n${itemLines.join("\n")}\n` +
-      `Total: Rs. ${content.total}\n\nOrder ref: ${orderRef(draft.draft_id)}\n\n` +
+      `Added the ${bundle.bundle_name}! 🎁 ${summaryHeading(content)}\n${itemLines.join("\n")}\n` +
+      `Total: Rs. ${content.total}\n\nOrder ref: ${summaryRef(content, draft.draft_id)}\n\n` +
       `Reply YES to confirm, or tell me any changes.`,
   };
 }
@@ -523,7 +551,7 @@ export async function addMatchesToExistingDraft(
   return {
     draftId: draft.draft_id,
     addedProductIds,
-    dispatchText: composeDispatchText(content, problems, "", orderRef(draft.draft_id)),
+    dispatchText: composeDispatchText(content, problems, "", summaryRef(content, draft.draft_id)),
   };
 }
 
@@ -579,15 +607,38 @@ export async function removeLinesFromDraft(
     removedProductIds: removedLines.map((l) => l.product_id),
     emptied: false,
     remaining: content.items,
-    dispatchText: note + composeDispatchText(content, [], "", orderRef(draft.draft_id)),
+    dispatchText: note + composeDispatchText(content, [], "", summaryRef(content, draft.draft_id)),
   };
+}
+
+/**
+ * Point a PENDING draft at an already-confirmed order ("add it in the previous
+ * order"), or back to being an order of its own (`addTo` null). Nothing is ordered
+ * until the customer replies YES.
+ */
+export async function setDraftTarget(
+  draft: DraftOrder,
+  addTo: AddToOrder | null,
+): Promise<string> {
+  const { add_to_order: _old, ...rest } = draft.draft_content as unknown as DraftContent;
+  const content: DraftContent = addTo ? { ...rest, add_to_order: addTo } : rest;
+  await prisma.draftOrder.update({
+    where: { draft_id: draft.draft_id },
+    data: { draft_content: content as unknown as Prisma.InputJsonValue },
+  });
+  draft.draft_content = content as unknown as DraftOrder["draft_content"];
+  return composeDispatchText(content, [], "", summaryRef(content, draft.draft_id));
 }
 
 /** Confirmation message sent after a successful finalization (FR-49). `ref` is the
  *  same order reference shown at confirmation time, so it tracks end-to-end. */
-export function composeConfirmationText(content: DraftContent, ref = ""): string {
+export function composeConfirmationText(
+  content: DraftContent,
+  ref = "",
+  added = false,
+): string {
   return (
-    `Order confirmed! ✅\n` +
+    (added ? `Added to your order! ✅\n` : `Order confirmed! ✅\n`) +
     (ref ? `Order ref: ${ref}\n` : "") +
     content.items.map((l) => draftLineText(l, false)).join("\n") +
     `\nTotal: Rs. ${content.total}\nThank you — we'll be in touch shortly.`
@@ -676,25 +727,7 @@ export async function createConfirmedOrderTx(
   params: CreateOrderTxParams,
 ): Promise<string> {
   const orderId = randomUUID();
-
-  const byProduct = [...params.items].sort((a, b) => a.product_id.localeCompare(b.product_id));
-  for (const line of byProduct) {
-    const p = await tx.product.findFirst({
-      where: { product_id: line.product_id, retailer_id: retailerId },
-    });
-    if (!p || !p.is_active) throw new InsufficientStockError();
-    try {
-      await applyStockChangeTx(tx, retailerId, p, {
-        change_type: StockChangeType.SALE,
-        quantity_changed: -line.quantity,
-        reference_type: ReferenceType.ORDER,
-        reference_id: orderId,
-      });
-    } catch (err) {
-      if (err instanceof StockConflictError) throw new InsufficientStockError();
-      throw err;
-    }
-  }
+  await deductLinesTx(tx, retailerId, orderId, params.items);
 
   const created = await tx.order.create({
     data: {
@@ -720,8 +753,118 @@ export async function createConfirmedOrderTx(
   return created.order_id;
 }
 
+/** Take each line's stock (ledgered SALE for `orderId`), in product_id order. */
+async function deductLinesTx(
+  tx: Prisma.TransactionClient,
+  retailerId: string,
+  orderId: string,
+  items: OrderLineInput[],
+): Promise<void> {
+  const byProduct = [...items].sort((a, b) => a.product_id.localeCompare(b.product_id));
+  for (const line of byProduct) {
+    const p = await tx.product.findFirst({
+      where: { product_id: line.product_id, retailer_id: retailerId },
+    });
+    if (!p || !p.is_active) throw new InsufficientStockError();
+    try {
+      await applyStockChangeTx(tx, retailerId, p, {
+        change_type: StockChangeType.SALE,
+        quantity_changed: -line.quantity,
+        reference_type: ReferenceType.ORDER,
+        reference_id: orderId,
+      });
+    } catch (err) {
+      if (err instanceof StockConflictError) throw new InsufficientStockError();
+      throw err;
+    }
+  }
+}
+
+/**
+ * Add a confirmed draft's lines to an order the customer placed a moment ago: raise
+ * its total, take the stock (same ledgered path) and append the items, all in the
+ * caller's transaction. The conditional update locks the order first, so it can't be
+ * cancelled half-way (cancelConfirmedOrder locks order → products too). Returns false
+ * when the order is no longer CONFIRMED; the caller then places a new order.
+ */
+async function addLinesToOrderTx(
+  tx: Prisma.TransactionClient,
+  retailerId: string,
+  customerId: string,
+  orderId: string,
+  content: DraftContent,
+): Promise<boolean> {
+  const locked = await tx.order.updateMany({
+    where: {
+      order_id: orderId,
+      retailer_id: retailerId,
+      customer_id: customerId,
+      order_status: OrderStatus.CONFIRMED,
+    },
+    data: { total_amount: { increment: content.total } },
+  });
+  if (locked.count === 0) return false;
+
+  await deductLinesTx(tx, retailerId, orderId, content.items);
+  const existing = await tx.orderItem.findMany({ where: { order_id: orderId } });
+  for (const l of content.items) {
+    const same = existing.find(
+      (e) => e.product_id === l.product_id && e.unit_price.equals(l.unit_price),
+    );
+    if (same) {
+      await tx.orderItem.update({
+        where: { order_item_id: same.order_item_id },
+        data: { quantity: { increment: l.quantity }, line_total: { increment: l.line_total } },
+      });
+    } else {
+      await tx.orderItem.create({
+        data: {
+          order_id: orderId,
+          product_id: l.product_id,
+          quantity: l.quantity,
+          unit_price: l.unit_price,
+          line_total: l.line_total,
+        },
+      });
+    }
+  }
+  return true;
+}
+
+/** A placed order in the shape the reply text is built from. */
+async function orderAsContent(orderId: string): Promise<DraftContent> {
+  const order = await prisma.order.findUniqueOrThrow({
+    where: { order_id: orderId },
+    include: {
+      order_items: {
+        include: { product: { select: { product_name: true, unit: true, pack_size: true } } },
+      },
+    },
+  });
+  return {
+    total: order.total_amount.toFixed(2),
+    items: order.order_items.map((i) => ({
+      product_id: i.product_id,
+      product_name: i.product.product_name,
+      quantity: i.quantity,
+      unit_price: i.unit_price.toString(),
+      line_total: i.line_total.toFixed(2),
+      unit: i.product.unit,
+      pack_size: Number(i.product.pack_size),
+    })),
+  };
+}
+
 export type FinalizeResult =
-  | { status: "finalized"; orderId: string; total: string; content: DraftContent }
+  // `addedTo` = the lines went into this already-confirmed order, and `content` is
+  // that whole order.
+  | {
+      status: "finalized";
+      orderId: string;
+      total: string;
+      content: DraftContent;
+      addedTo?: AddToOrder;
+    }
   | { status: "noop" } // draft missing / not PENDING / already finalized (idempotent)
   | { status: "restock_needed" }; // stock dropped below the draft since drafting
 
@@ -777,6 +920,14 @@ export async function finalizeDraft(
       });
       if (flipped.count === 0) throw new AlreadyFinalized();
 
+      const target = content.add_to_order;
+      if (
+        target &&
+        (await addLinesToOrderTx(tx, retailerId, draft.customer_id, target.order_id, content))
+      ) {
+        return { order_id: target.order_id, addedTo: target };
+      }
+
       // Shared atomic + ledgered create (identical path as manual orders).
       const orderId = await createConfirmedOrderTx(tx, retailerId, {
         originChannel: customer.platform,
@@ -786,8 +937,18 @@ export async function finalizeDraft(
         sessionId: draft.session_id,
         draftId,
       });
-      return { order_id: orderId };
+      return { order_id: orderId, addedTo: undefined };
     });
+    if (order.addedTo) {
+      const whole = await orderAsContent(order.order_id);
+      return {
+        status: "finalized",
+        orderId: order.order_id,
+        total: whole.total,
+        content: whole,
+        addedTo: order.addedTo,
+      };
+    }
     return {
       status: "finalized",
       orderId: order.order_id,
@@ -855,7 +1016,11 @@ export async function supersedeAndRedraftAvailable(
     };
   }
 
-  const newContent: DraftContent = { items: lines, total: sumTotal(lines) };
+  const newContent: DraftContent = {
+    items: lines,
+    total: sumTotal(lines),
+    ...(content.add_to_order ? { add_to_order: content.add_to_order } : {}),
+  };
   const newDraft = await prisma.draftOrder.create({
     data: {
       retailer_id: retailerId,
@@ -875,7 +1040,7 @@ export async function supersedeAndRedraftAvailable(
       .join("\n") +
     `\nTotal: Rs. ${newContent.total}`;
   if (dropped.length) text += `\n\nRemoved:\n${dropped.join("\n")}`;
-  text += `\n\nOrder ref: ${orderRef(newDraft.draft_id)}\n\nReply YES to confirm.`;
+  text += `\n\nOrder ref: ${summaryRef(newContent, newDraft.draft_id)}\n\nReply YES to confirm.`;
 
   return { dispatchText: text, newDraftId: newDraft.draft_id };
 }

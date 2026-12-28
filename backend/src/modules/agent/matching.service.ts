@@ -762,6 +762,59 @@ function detectVariantValues(
   return out;
 }
 
+/** The colours/sizes a text mentions, out of the ones this product comes in. */
+export function variantValuesIn(variantAttributes: unknown, text: string): Record<string, string> {
+  return detectVariantValues(parseVariantAttributes(variantAttributes), text);
+}
+
+const FOLLOW_UP_FILLER = new Set([
+  ...TIER1_FILLER,
+  "one", "ones", "piece", "pcs", "pc", "item", "it", "that", "same", "another", "more", "also",
+  "too", "bhi", "color", "colour", "rang", "size", "in", "shade",
+]);
+
+/**
+ * "the blue one in small", said right after a T-shirt was discussed: when `mention`
+ * holds only colours/sizes and words like "one", returns the T-shirt's BASE product
+ * and the values found in `text`. null when the product has no variants, the mention
+ * names something else, or no colour/size was said ("one more" = the same again).
+ * `hasTerms` = the AI saw a describing word, even one this product doesn't come in.
+ */
+export async function variantFollowUp(
+  retailerId: string,
+  productId: string,
+  mention: string,
+  text: string,
+  hasTerms: boolean,
+): Promise<{ parent_name: string; values: string[] } | null> {
+  const row = await prisma.product.findFirst({
+    where: { product_id: productId, retailer_id: retailerId, is_active: true },
+    select: {
+      product_name: true,
+      is_variant_parent: true,
+      variant_attributes: true,
+      parent: { select: { product_name: true, is_active: true, variant_attributes: true } },
+    },
+  });
+  const base = row?.is_variant_parent ? row : row?.parent?.is_active ? row.parent : null;
+  if (!base) return null;
+  const attributes = parseVariantAttributes(base.variant_attributes);
+  const allValues = attributes.flatMap((a) => a.values);
+
+  const tokens = normalizeText(mention).split(" ").filter(Boolean);
+  const described = tokens.filter(
+    (t) =>
+      TIER1_DESCRIPTORS.has(t) ||
+      allValues.some((v) => valueMatchesText(v, new Set([t]), ` ${t} `)),
+  );
+  const rest = tokens.filter((t) => !described.includes(t));
+  if (!rest.every((t) => FOLLOW_UP_FILLER.has(t) || /^\d+$/.test(t))) return null;
+
+  const values = Object.values(detectVariantValues(attributes, text));
+  if (values.length === 0 && described.length === 0 && !hasTerms) return null;
+  return { parent_name: base.product_name, values };
+}
+
 /** True when a child's stored values satisfy every detected axis value. */
 function childMatchesDetected(
   childValues: Record<string, unknown>,

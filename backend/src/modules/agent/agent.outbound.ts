@@ -171,6 +171,62 @@ export async function sendDocumentToCustomer(
   }
 }
 
+export interface SendImageParams {
+  retailerId: string;
+  platform: MessagePlatform;
+  recipient: string;
+  /** Public https URL of a JPEG/PNG; Meta fetches it by link. */
+  url: string;
+  caption: string;
+}
+
+/**
+ * Send a product photo: WhatsApp `type:image` with a caption, Instagram an image
+ * attachment (Instagram has no captions). Never throws, like the other senders.
+ */
+export async function sendImageToCustomer(params: SendImageParams): Promise<SendReplyResult> {
+  if (env.OUTBOUND_SEND_MODE !== "live") {
+    console.log(
+      `[AGENT SEND IMAGE stub] platform=${params.platform} -> ${params.recipient} ` +
+        `(retailer=${params.retailerId}) :: ${params.caption} @ ${params.url}`,
+    );
+    return { delivered: true, mode: "stub" };
+  }
+  try {
+    if (params.platform === MessagePlatform.WHATSAPP) {
+      const { token, phoneNumberId } = await whatsappCreds(params.retailerId);
+      const res = await fetch(
+        `https://graph.facebook.com/${env.WHATSAPP_GRAPH_API_VERSION}/${phoneNumberId}/messages`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messaging_product: "whatsapp",
+            to: params.recipient,
+            type: "image",
+            image: { link: params.url, caption: params.caption },
+          }),
+        },
+      );
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(`WhatsApp image API ${res.status}: ${body.slice(0, 200)}`);
+      }
+    } else if (params.platform === MessagePlatform.INSTAGRAM) {
+      await sendInstagramMessage(params.retailerId, params.recipient, {
+        attachment: { type: "image", payload: { url: params.url } },
+      });
+    } else {
+      return { delivered: false, mode: "live" };
+    }
+    console.log(`[AGENT SEND IMAGE live] ${params.platform} -> ${params.recipient} :: ${params.caption}`);
+    return { delivered: true, mode: "live" };
+  } catch (err) {
+    console.error("[AGENT SEND IMAGE live] image send failed:", err);
+    return { delivered: false, mode: "live" };
+  }
+}
+
 /**
  * Send an Instagram DM reply via the Instagram Messaging API (Instagram Login
  * flow, graph.instagram.com). The recipient is the customer's IGSID captured on
@@ -181,12 +237,20 @@ export async function sendDocumentToCustomer(
  * ChannelConnector — same tenant-routing pattern as WhatsApp.
  */
 async function sendInstagram(params: SendReplyParams): Promise<void> {
+  await sendInstagramMessage(params.retailerId, params.recipient, { text: params.text });
+}
+
+async function sendInstagramMessage(
+  retailerId: string,
+  recipient: string,
+  message: object,
+): Promise<void> {
   const connector = await prisma.channelConnector.findFirst({
-    where: { retailer_id: params.retailerId, platform: MessagePlatform.INSTAGRAM },
+    where: { retailer_id: retailerId, platform: MessagePlatform.INSTAGRAM },
   });
   if (!connector) {
     throw new Error(
-      `no Instagram ChannelConnector for retailer ${params.retailerId}`,
+      `no Instagram ChannelConnector for retailer ${retailerId}`,
     );
   }
   const creds = JSON.parse(connector.api_credentials) as {
@@ -208,11 +272,11 @@ async function sendInstagram(params: SendReplyParams): Promise<void> {
   const body = creds.page_id
     ? {
         messaging_product: "instagram",
-        recipient: { id: params.recipient },
-        message: { text: params.text },
+        recipient: { id: recipient },
+        message,
         messaging_type: "RESPONSE",
       }
-    : { recipient: { id: params.recipient }, message: { text: params.text } };
+    : { recipient: { id: recipient }, message };
 
   const res = await fetch(url, {
     method: "POST",

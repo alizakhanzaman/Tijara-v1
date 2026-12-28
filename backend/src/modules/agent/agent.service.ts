@@ -30,10 +30,21 @@ import {
   type VariantContext,
   matchMention,
   namesAnotherProduct,
+  productsNamedIn,
   resolveVariant,
 } from "./matching.service.ts";
-import { ORDER_WORDING, dropContractions, fallbackIntent } from "./intent.fallback.ts";
+import { ORDER_WORDING, dropContractions, fallbackIntent, plainYesNo } from "./intent.fallback.ts";
 import {
+  type RecentOrder,
+  bindVariantFollowUps,
+  findRecentOrder,
+  wantsInPlacedOrder,
+  wantsSeparateOrder,
+  wantsToAdd,
+} from "./order.followup.ts";
+import {
+  type AddToOrder,
+  type DraftContent,
   addBundleToExistingDraft,
   addMatchesToExistingDraft,
   addProductToExistingDraft,
@@ -45,16 +56,18 @@ import {
   orderRef,
   removeLinesFromDraft,
   setDraftStatus,
+  setDraftTarget,
   supersedeAndRedraftAvailable,
 } from "./order.service.ts";
 import { getRetailerTimings } from "./timings.ts";
-import { sendDocumentToCustomer, sendReplyToCustomer } from "./agent.outbound.ts";
+import { sendDocumentToCustomer, sendImageToCustomer, sendReplyToCustomer } from "./agent.outbound.ts";
 import {
   assembleCatalog,
   buildCatalogDocument,
   formatCatalogText,
   isCatalogRequest,
 } from "./catalog.service.ts";
+import { type ProductPhoto, answerPhotoRequest, isPhotoRequest } from "./photo.service.ts";
 import { normalizeText } from "../knowledge/knowledge.matching.ts";
 import {
   amountLabel,
@@ -565,6 +578,8 @@ interface TurnResult {
   // Module 5 "share catalog" — a document attachment (PDF) to send after the text
   // reply (via sendDocumentToCustomer). Only set on the large-catalog path.
   document?: { url: string; filename: string };
+  // Product photos the customer asked to see, sent before the text reply.
+  photos?: ProductPhoto[];
 }
 
 /** Match an ORDER's items and build a draft (shared by new orders + MODIFY re-draft).
@@ -583,6 +598,7 @@ async function buildOrderDraftTurn(
   sessionId: string,
   items: AgentItem[],
   offerBundle = false,
+  addTo: AddToOrder | null = null,
 ): Promise<DraftTurnResult> {
   const matches = await matchAll(retailerId, items);
 
@@ -597,10 +613,12 @@ async function buildOrderDraftTurn(
     const nm = matches[needIdx]!;
     const orig = items[needIdx]!;
     const carry = items.filter((_, i) => i !== needIdx);
-    return buildVariantClarifyResult(nm, orig.quantity, orig.unit ?? null, carry);
+    return buildVariantClarifyResult(nm, orig.quantity, orig.unit ?? null, carry, {
+      addToOrder: addTo != null,
+    });
   }
 
-  return finalizeDraftTurn(retailerId, customerId, sessionId, matches, offerBundle);
+  return finalizeDraftTurn(retailerId, customerId, sessionId, matches, offerBundle, addTo);
 }
 
 /** Shared post-match draft build (used by the text/image order path and the
@@ -611,12 +629,14 @@ async function finalizeDraftTurn(
   sessionId: string,
   matches: MentionMatch[],
   offerBundle = false,
+  addTo: AddToOrder | null = null,
 ): Promise<DraftTurnResult> {
   const build = await createDraftForMatches({
     retailerId,
     customerId,
     sessionId,
     matches,
+    addTo,
   });
   const matchedProductIds = matches
     .map((m) => m.product?.product_id)
@@ -719,7 +739,7 @@ function buildVariantClarifyResult(
   quantity: number,
   unit: string | null,
   carry: AgentItem[],
-  inquiry = false,
+  flags: { inquiry?: boolean; addToOrder?: boolean; additive?: boolean } = {},
 ): DraftTurnResult {
   const vc = m.variant_context!;
   const stashDetected = vc.candidate_count > 0 ? vc.detected_values : {};
@@ -735,7 +755,9 @@ function buildVariantClarifyResult(
         unit,
         detected_values: stashDetected,
         carry_items: carry,
-        ...(inquiry ? { inquiry: true } : {}),
+        ...(flags.inquiry ? { inquiry: true } : {}),
+        ...(flags.addToOrder ? { add_to_order: true } : {}),
+        ...(flags.additive ? { additive: true } : {}),
       },
     },
   };
@@ -1143,11 +1165,13 @@ async function buildRemovalTurn(
     targets.map((t) => t.product_id),
   );
   if (r.emptied) {
+    const addingTo = (draft.draft_content as unknown as DraftContent).add_to_order;
     await closeSession(sessionId, AgentSessionStatus.COMPLETED);
     return {
       ...base,
-      replyText:
-        "That removes the last item, so I've cancelled the order. Message me to start a new one.",
+      replyText: addingTo
+        ? `Okay — I won't add anything. Your order ${addingTo.ref} is still confirmed as it was.`
+        : "That removes the last item, so I've cancelled the order. Message me to start a new one.",
       source: MessageSource.AI_AGENT,
       sessionClosed: true,
       draftAction: "removed_emptied",
@@ -1184,8 +1208,45 @@ async function handlePendingDraftReply(
   pendingDraft: Awaited<ReturnType<typeof findPendingDraft>>,
   rawContent: string,
   remembered: RememberedProduct | null,
+  recentOrder: RecentOrder | null,
+  pendingVariant: PendingVariantSelection | null,
+  priorContext: Record<string, unknown> | null,
 ): Promise<TurnResult> {
   if (!pendingDraft) throw new Error("handlePendingDraftReply called without a draft");
+
+  // We asked "which colour/size?" for something being added to this draft.
+  if (pendingVariant) {
+    const turn = await resumeVariantInDraft(retailerId, pendingDraft, rawContent, pendingVariant);
+    if (turn) return turn;
+    await stripPendingVariant(sessionId, priorContext);
+  }
+
+  // "Add it in the previous order" / "make it a separate order": choose where this
+  // draft goes. It still needs a YES.
+  const addingTo = (pendingDraft.draft_content as unknown as DraftContent).add_to_order;
+  const separate = addingTo != null && wantsSeparateOrder(rawContent);
+  if (separate || (!addingTo && recentOrder && wantsInPlacedOrder(rawContent))) {
+    const summary = await setDraftTarget(
+      pendingDraft,
+      separate ? null : { order_id: recentOrder!.order_id, ref: recentOrder!.ref },
+    );
+    // Go on only if the message also names a product that isn't on the draft yet.
+    const lines = (pendingDraft.draft_content as unknown as DraftContent).items;
+    const extra = (await productsNamedIn(retailerId, rawContent)).some(
+      (p) => !lines.some((l) => l.product_name.startsWith(p.product_name)),
+    );
+    if (!extra) {
+      return {
+        replyText: summary,
+        source: MessageSource.AI_AGENT,
+        intentLabel: "MODIFY",
+        matchedProductIds: [],
+        sessionClosed: false,
+        draftAction: separate ? "separate_order" : "add_to_order",
+        draftId: pendingDraft.draft_id,
+      };
+    }
+  }
 
   let intent: Awaited<ReturnType<typeof extractOrderIntent>> | null = null;
   try {
@@ -1196,6 +1257,8 @@ async function handlePendingDraftReply(
   }
   // Deterministically recover units the NER may have dropped (e.g. "3kg").
   if (intent) enrichUnitsFromText(intent.items, rawContent);
+  // "a blue one also" → the product just discussed, in blue.
+  intent = await bindVariantFollowUps(retailerId, intent, remembered, rawContent, "MODIFY");
   // Bind a bare follow-up ("make it 1 pack") to the product just discussed.
   if (intent) intent.items = bindFollowUpReferences(intent.items, remembered);
   const label = intent?.intent ?? "OTHER";
@@ -1209,7 +1272,8 @@ async function handlePendingDraftReply(
         ...base,
         replyText: composeConfirmationText(
           result.content,
-          orderRef(pendingDraft.draft_id),
+          result.addedTo?.ref ?? orderRef(pendingDraft.draft_id),
+          result.addedTo != null,
         ),
         source: MessageSource.AI_AGENT,
         sessionClosed: true,
@@ -1303,8 +1367,9 @@ async function handlePendingDraftReply(
     await closeSession(sessionId, AgentSessionStatus.COMPLETED);
     return {
       ...base,
-      replyText:
-        "No problem — I've cancelled that order. Message me anytime to start a new one.",
+      replyText: addingTo
+        ? `No problem — I won't add that. Your order ${addingTo.ref} is still confirmed as it was.`
+        : "No problem — I've cancelled that order. Message me anytime to start a new one.",
       source: MessageSource.AI_AGENT,
       sessionClosed: true,
       draftAction: "cancelled",
@@ -1322,27 +1387,13 @@ async function handlePendingDraftReply(
   //    the old draft and re-drafts from scratch.
   if ((intent?.items?.length ?? 0) > 0) {
     if (!hasReplacementMarker(rawContent)) {
-      const matches = await matchAll(retailerId, intent!.items);
-      const merged = await addMatchesToExistingDraft(
+      return await mergeItemsIntoDraft(
         retailerId,
         pendingDraft,
-        matches,
-        { existingQtyMode: hasAdditiveMarker(rawContent) ? "add" : "set" },
+        intent!.items,
+        hasAdditiveMarker(rawContent),
+        label,
       );
-      return {
-        ...base,
-        replyText: merged.dispatchText,
-        source: MessageSource.AI_AGENT,
-        matchedProductIds: merged.addedProductIds,
-        sessionClosed: false,
-        draftAction: merged.addedProductIds.length ? "added" : "add_none",
-        draftId: merged.draftId,
-        sessionContext: {
-          last_intent: "ORDER_DRAFT",
-          draft_id: merged.draftId,
-          items: matches.map(toContextItem),
-        },
-      };
     }
     // Explicit replacement → supersede the old PENDING draft and re-draft fresh.
     await setDraftStatus(retailerId, pendingDraft.draft_id, DraftStatus.CANCELLED);
@@ -1379,6 +1430,123 @@ async function handlePendingDraftReply(
   };
 }
 
+/** What to remember about an open draft for the next message. */
+function draftContext(
+  draft: NonNullable<Awaited<ReturnType<typeof findPendingDraft>>>,
+  ready: MentionMatch[] = [],
+) {
+  return {
+    last_intent: "ORDER_DRAFT",
+    draft_id: draft.draft_id,
+    items: ready.length
+      ? ready.map(toContextItem)
+      : (draft.draft_content as unknown as DraftContent).items.map((l) => ({
+          product_id: l.product_id,
+          product_name: l.product_name,
+        })),
+  };
+}
+
+/**
+ * Put more items on a draft that is waiting for its YES. An item with colours/sizes
+ * that weren't said is asked about (and remembered) instead of being refused.
+ */
+async function mergeItemsIntoDraft(
+  retailerId: string,
+  draft: NonNullable<Awaited<ReturnType<typeof findPendingDraft>>>,
+  items: AgentItem[],
+  additive: boolean,
+  intentLabel: string,
+  resolved: MentionMatch[] = [],
+): Promise<TurnResult> {
+  const matches = await matchAll(retailerId, items);
+  const open = items.filter((_, i) => matches[i]!.status === "needs_variant");
+  const ready = [...resolved, ...matches.filter((m) => m.status !== "needs_variant")];
+  const merged = ready.length
+    ? await addMatchesToExistingDraft(retailerId, draft, ready, {
+        existingQtyMode: additive ? "add" : "set",
+      })
+    : null;
+  const base = {
+    source: MessageSource.AI_AGENT,
+    intentLabel,
+    matchedProductIds: merged?.addedProductIds ?? [],
+    sessionClosed: false,
+    draftId: draft.draft_id,
+  };
+  const first = matches.find((m) => m.status === "needs_variant");
+  if (!first) {
+    return {
+      ...base,
+      replyText: merged!.dispatchText,
+      draftAction: merged!.addedProductIds.length ? "added" : "add_none",
+      sessionContext: draftContext(draft, ready),
+    };
+  }
+  const ask = buildVariantClarifyResult(
+    first,
+    open[0]!.quantity,
+    open[0]!.unit ?? null,
+    open.slice(1),
+    { additive },
+  );
+  return {
+    ...base,
+    replyText: merged ? `${merged.dispatchText}\n\n${ask.replyText}` : ask.replyText,
+    draftAction: "await_variant",
+    sessionContext: { ...ask.sessionContext, ...draftContext(draft, ready) },
+  };
+}
+
+/** The reply to "which colour/size?" while a draft is open. null → it wasn't an answer. */
+async function resumeVariantInDraft(
+  retailerId: string,
+  draft: NonNullable<Awaited<ReturnType<typeof findPendingDraft>>>,
+  rawContent: string,
+  pv: PendingVariantSelection,
+): Promise<TurnResult | null> {
+  const text = dropContractions(rawContent);
+  if (plainYesNo(text) || hasRemovalMarker(text) || isOrderCancellationRequest(text)) return null;
+  if (await namesAnotherProduct(retailerId, text, pv.parent_product_id)) return null;
+  const res = await resolveVariant({
+    retailerId,
+    parentId: pv.parent_product_id,
+    mention: pv.parent_name,
+    quantity: pv.quantity,
+    unit: pv.unit,
+    text,
+    priorValues: pv.detected_values,
+  });
+  if (res.status === "matched") {
+    return await mergeItemsIntoDraft(
+      retailerId,
+      draft,
+      pv.carry_items,
+      pv.additive === true,
+      "MODIFY",
+      [res],
+    );
+  }
+  const vc = res.variant_context;
+  const changed =
+    vc != null &&
+    Object.entries(vc.detected_values).some(([axis, v]) => pv.detected_values[axis] !== v);
+  if (!changed) return null;
+  const ask = buildVariantClarifyResult(res, pv.quantity, pv.unit, pv.carry_items, {
+    additive: pv.additive,
+  });
+  return {
+    replyText: ask.replyText,
+    source: MessageSource.AI_AGENT,
+    intentLabel: "MODIFY",
+    matchedProductIds: [],
+    sessionClosed: false,
+    draftAction: "await_variant",
+    draftId: draft.draft_id,
+    sessionContext: { ...ask.sessionContext, ...draftContext(draft) },
+  };
+}
+
 // KB actions whose canned agent_response is only a "Let me check…" PLACEHOLDER
 // promising a live data lookup — price/stock inquiries. These must NOT terminally
 // short-circuit (that leaves the customer with "one moment" and no follow-up):
@@ -1401,6 +1569,7 @@ export async function routeOrderIntentToTurn(
   intent: string | null,
   items: AgentItem[],
   label: string | null,
+  addTo: AddToOrder | null = null,
 ): Promise<TurnResult | null> {
   if (intent === "ORDER" && items.length > 0) {
     const t = await buildOrderDraftTurn(
@@ -1409,6 +1578,7 @@ export async function routeOrderIntentToTurn(
       sessionId,
       items,
       true, // brand-new order → allow the Touchpoint-2 bundle offer
+      addTo,
     );
     return {
       replyText: t.replyText,
@@ -1679,6 +1849,10 @@ interface PendingVariantSelection {
   /** Set when the customer was only ASKING about the product ("do you have kurti?"):
    *  pinning the variant then reports its stock instead of drafting an order. */
   inquiry?: boolean;
+  /** The order this belongs to is the one just confirmed ("add a blue shirt also"). */
+  add_to_order?: boolean;
+  /** Asked while a draft was open, in "add …" wording: bump a line already on it. */
+  additive?: boolean;
 }
 
 export function readPendingVariant(sessionContext: unknown): PendingVariantSelection | null {
@@ -1693,6 +1867,8 @@ export function readPendingVariant(sessionContext: unknown): PendingVariantSelec
     detected_values: pv.detected_values ?? {},
     carry_items: Array.isArray(pv.carry_items) ? pv.carry_items : [],
     ...(pv.inquiry === true ? { inquiry: true } : {}),
+    ...(pv.add_to_order === true ? { add_to_order: true } : {}),
+    ...(pv.additive === true ? { additive: true } : {}),
   };
 }
 
@@ -1775,7 +1951,7 @@ export async function resumeVariantInquiry(
     ([axis, value]) => pv.detected_values[axis] !== value,
   );
   if (!changed && !isBareAffirmation(rawContent)) return null;
-  const t = buildVariantClarifyResult(res, pv.quantity, pv.unit, [], true);
+  const t = buildVariantClarifyResult(res, pv.quantity, pv.unit, [], { inquiry: true });
   return {
     replyText: t.replyText,
     source: MessageSource.AI_AGENT,
@@ -1896,6 +2072,58 @@ async function takeUpOffer(
   };
 }
 
+/** "Share a picture of the black t-shirt" → its photo(s) plus price and stock. null →
+ *  not a photo request. An order waiting for its YES is left exactly as it is. */
+async function buildPhotoTurn(
+  retailerId: string,
+  rawContent: string,
+  remembered: RememberedProduct | null,
+  hasDraft: boolean,
+  priorContext: Record<string, unknown> | null,
+): Promise<TurnResult | null> {
+  if (!isPhotoRequest(rawContent)) return null;
+  const a = await answerPhotoRequest(retailerId, rawContent, remembered);
+  if (!a) return null;
+  const s = a.shown;
+  const items = s ? [{ product_id: s.product_id, product_name: s.product_name }] : [];
+  let replyText = a.replyText;
+  let sessionContext: object | undefined;
+  if (hasDraft) {
+    replyText += "\n\nYour order is still waiting: reply YES to confirm, or tell me any changes.";
+    if (s) sessionContext = { ...priorContext, items };
+  } else if (s) {
+    replyText += s.isParent
+      ? "\n\nWould you like to order? Tell me which one you want."
+      : "\n\nWould you like to order it?";
+    // Remember what was shown, so "yes, 2" or "the small one" is understood next.
+    sessionContext = s.isParent
+      ? {
+          last_intent: "AWAITING_VARIANT",
+          items,
+          pending_variant_selection: {
+            parent_product_id: s.product_id,
+            parent_name: s.product_name,
+            quantity: 1,
+            unit: null,
+            detected_values: s.detected_values,
+            carry_items: [],
+            inquiry: true,
+          },
+        }
+      : { last_intent: "AVAILABILITY", items };
+  }
+  return {
+    replyText,
+    source: MessageSource.AI_AGENT,
+    intentLabel: "QUESTION",
+    matchedProductIds: a.productIds,
+    sessionClosed: false,
+    draftAction: a.photos.length ? "photo" : "photo_none",
+    photos: a.photos,
+    ...(sessionContext ? { sessionContext } : {}),
+  };
+}
+
 /** No pending draft → KB short-circuit, else intent → ORDER draft / conversational. */
 async function handleNewMessage(
   retailerId: string,
@@ -1915,7 +2143,18 @@ async function handleNewMessage(
   cancellation: { windowMs: number; windowHours: number },
   pendingVariant: PendingVariantSelection | null,
   priorContext: Record<string, unknown> | null,
+  recentOrder: RecentOrder | null,
 ): Promise<TurnResult> {
+  // "Add a blue shirt also", right after confirming an order → the draft built below
+  // is added to that order once the customer says YES.
+  const addTo: AddToOrder | null =
+    recentOrder &&
+    (pendingVariant?.add_to_order ||
+      ((wantsToAdd(rawContent) || wantsInPlacedOrder(rawContent)) &&
+        !wantsSeparateOrder(rawContent)))
+      ? { order_id: recentOrder.order_id, ref: recentOrder.ref }
+      : null;
+
   // Image order (Module 5): download + Gemini-vision the photo, then run the same
   // order pipeline as text. rawContent carries the caption, if any.
   if (msg.messageType === "image") {
@@ -2007,6 +2246,7 @@ async function handleNewMessage(
         sessionId,
         [res, ...carryMatches],
         true,
+        addTo,
       );
       return {
         replyText: t.replyText,
@@ -2030,6 +2270,7 @@ async function handleNewMessage(
         pendingVariant.quantity,
         pendingVariant.unit,
         pendingVariant.carry_items,
+        { addToOrder: pendingVariant.add_to_order },
       );
       return {
         replyText: t.replyText,
@@ -2118,6 +2359,8 @@ async function handleNewMessage(
   }
   // Deterministically recover units the NER may have dropped (e.g. "2kg" vs "3kg").
   if (intent) enrichUnitsFromText(intent.items, rawContent);
+  // "a blue one also" → the product just discussed (or just ordered), in blue.
+  intent = await bindVariantFollowUps(retailerId, intent, remembered, rawContent, "ORDER");
   // Resolve a bare follow-up ("ok do 1 pack") against the product just discussed.
   if (intent) intent.items = bindFollowUpReferences(intent.items, remembered);
   const label = intent?.intent ?? null;
@@ -2131,6 +2374,7 @@ async function handleNewMessage(
     intent?.intent ?? null,
     intent?.items ?? [],
     label,
+    addTo,
   );
   if (routed) return routed;
 
@@ -2304,13 +2548,29 @@ export async function processMessageEvent(
     (sessionRow?.session_context as Record<string, unknown> | null) ?? null;
   // The product most recently discussed this session — used to resolve a bare
   // follow-up ("ok do 1 pack") against it instead of matching "pack" literally.
-  const remembered = lastReferencedProduct(sessionRow?.session_context ?? null);
+  // Confirming an order closes its session, so right after that it is the product
+  // on the order just placed.
+  const recentOrder = await findRecentOrder(
+    retailerId,
+    customer.customer_id,
+    timings.sessionTtlMs,
+  );
+  const remembered =
+    lastReferencedProduct(sessionRow?.session_context ?? null) ?? recentOrder?.product ?? null;
   // The prior turn's intent — lets a bare "ok do it" accept a just-offered product.
   const lastIntent =
     (sessionRow?.session_context as { last_intent?: string } | null)?.last_intent ??
     null;
 
-  if (pendingDraft && pendingDraft.expires_at <= new Date()) {
+  const draftExpired = pendingDraft != null && pendingDraft.expires_at <= new Date();
+  const photoTurn =
+    draftExpired || messageType === "image"
+      ? null
+      : await buildPhotoTurn(retailerId, rawContent, remembered, pendingDraft != null, priorContext);
+
+  if (photoTurn) {
+    turn = photoTurn;
+  } else if (pendingDraft && draftExpired) {
     // FR-57 lazy expiry: the draft lapsed before the customer replied. Mark it
     // EXPIRED, close its session, and tell the customer to restart. (Lazy — only
     // detected on the next message; a scheduled sweep could proactively notify.)
@@ -2374,6 +2634,9 @@ export async function processMessageEvent(
         pendingDraft,
         rawContent,
         remembered,
+        recentOrder,
+        pendingVariant,
+        priorContext,
       );
     }
   } else if (
@@ -2410,6 +2673,9 @@ export async function processMessageEvent(
       pendingDraft,
       rawContent,
       remembered,
+      recentOrder,
+      pendingVariant,
+      priorContext,
     );
   } else {
     turn = await handleNewMessage(
@@ -2427,6 +2693,7 @@ export async function processMessageEvent(
       },
       pendingVariant,
       priorContext,
+      recentOrder,
     );
   }
 
@@ -2453,6 +2720,25 @@ export async function processMessageEvent(
     });
   }
 
+  if (turn.photos?.length) {
+    const sent = await Promise.all(
+      turn.photos.map((p) =>
+        sendImageToCustomer({
+          retailerId,
+          platform,
+          recipient: platformIdentifier,
+          url: p.url,
+          caption: p.label,
+        }),
+      ),
+    );
+    if (!sent.some((r) => r.delivered)) {
+      turn.replyText = turn.replyText.replace(
+        /^Here (is|are) the pictures?:/,
+        "Sorry, I couldn't send the picture just now. Here are the details:",
+      );
+    }
+  }
   await logMessage(sessionId, retailerId, SenderType.AGENT, turn.replyText, turn.source);
   await sendReplyToCustomer({
     retailerId,
