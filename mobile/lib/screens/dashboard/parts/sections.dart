@@ -196,8 +196,8 @@ extension _DashboardSections on _DashboardScreenState {
     );
   }
 
-  /// Confirmed orders first (wide), then Products · Low stock · Unread alerts. Every card
-  /// keeps its old destination. Vermillion is reserved for low stock.
+  /// Confirmed orders first (wide), then Products · Low stock · Unread alerts. Low
+  /// stock opens only those items. Vermillion is reserved for low stock.
   Widget _kpis(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -234,7 +234,7 @@ extension _DashboardSections on _DashboardScreenState {
                   label: 'LOW STOCK',
                   value: _lowStock,
                   alert: _lowStock > 0,
-                  onTap: () => context.go('/products'),
+                  onTap: _openLowStock,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),

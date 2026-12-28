@@ -16,14 +16,16 @@ class ProductService {
     return Map<String, dynamic>.from((res.data as Map)['product'] as Map);
   }
 
-  /// GET /products?category=&search= -> { products: [...] }
+  /// GET /products?category=&search=&low_stock= -> { products: [...] }
   Future<List<Map<String, dynamic>>> listProducts({
     String? category,
     String? search,
+    bool lowStock = false,
   }) async {
     final query = <String, dynamic>{};
     if (category != null && category.isNotEmpty) query['category'] = category;
     if (search != null && search.isNotEmpty) query['search'] = search;
+    if (lowStock) query['low_stock'] = 'true';
     final res = await _api.get(
       '/products',
       query: query.isEmpty ? null : query,

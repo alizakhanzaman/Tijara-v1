@@ -14,7 +14,11 @@ import '../../widgets/ui.dart';
 part 'parts/widgets.dart';
 
 class ProductsListScreen extends StatefulWidget {
-  const ProductsListScreen({super.key});
+  const ProductsListScreen({super.key, this.lowStockOnly = false});
+
+  /// Shows only items at or below their low-stock threshold (variants
+  /// included), lowest stock first.
+  final bool lowStockOnly;
 
   @override
   State<ProductsListScreen> createState() => _ProductsListScreenState();
@@ -50,6 +54,7 @@ class _ProductsListScreenState extends State<ProductsListScreen> {
       final products = await productService.listProducts(
         category: _category,
         search: _search,
+        lowStock: widget.lowStockOnly,
       );
       // Keep the category chips populated from the unfiltered view.
       if (_category == null && _search.isEmpty) {
@@ -82,15 +87,21 @@ class _ProductsListScreenState extends State<ProductsListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const BrandedTitle('Products')),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async {
-          await context.push('/products/new');
-          _load();
-        },
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('New product'),
+      appBar: AppBar(
+        title: widget.lowStockOnly
+            ? const Text('Low stock')
+            : const BrandedTitle('Products'),
       ),
+      floatingActionButton: widget.lowStockOnly
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () async {
+                await context.push('/products/new');
+                _load();
+              },
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('New product'),
+            ),
       body: Column(
         children: [
           _searchAndFilter(context),
@@ -101,7 +112,19 @@ class _ProductsListScreenState extends State<ProductsListScreen> {
                 ? ErrorStateView(error: _error!, onRetry: _load)
                 : AppRefresh(
                     onRefresh: _load,
-                    child: _products.isEmpty
+                    child:
+                        _products.isEmpty &&
+                            widget.lowStockOnly &&
+                            _search.isEmpty &&
+                            _category == null
+                        ? const EmptyState(
+                            icon: Icons.inventory_2_outlined,
+                            title: 'Nothing is low in stock',
+                            message:
+                                'Products appear here when their stock reaches '
+                                'the low-stock threshold.',
+                          )
+                        : _products.isEmpty
                         ? EmptyState(
                             icon: Icons.inventory_2_outlined,
                             title: _search.isNotEmpty || _category != null
@@ -185,7 +208,7 @@ class _ProductsListScreenState extends State<ProductsListScreen> {
             },
           ),
         ),
-        if (_categories.isNotEmpty)
+        if (_categories.length > (widget.lowStockOnly ? 1 : 0))
           SizedBox(
             height: 40,
             child: ListView(

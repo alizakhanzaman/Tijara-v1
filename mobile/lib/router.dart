@@ -199,6 +199,13 @@ GoRouter buildRouter() {
             AppTransitions.modal(s, const ProductDetailScreen(productId: null)),
       ),
       GoRoute(
+        path: '/products/low-stock',
+        pageBuilder: (_, s) => AppTransitions.drillDown(
+          s,
+          const ProductsListScreen(lowStockOnly: true),
+        ),
+      ),
+      GoRoute(
         path: '/products/:id',
         pageBuilder: (_, s) => AppTransitions.drillDown(
           s,

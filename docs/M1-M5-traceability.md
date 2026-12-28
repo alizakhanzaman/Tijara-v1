@@ -58,7 +58,7 @@ The 68 requirements marked "Implemented, verified" for Modules 1–5 in SRS-SDS 
 | FR-30 | Delete product (deactivate) | `product/product.service.ts` | `test-module4.sh` |
 | FR-31 | Browse, search, filter | `product/product.service.ts` | `test-module4.sh` |
 | FR-32 | Stock updated by all orders | `product/stock.service.ts` | `test-module4-manual-order.ts`, `test-module5-phaseD.ts` [C], `test-module5-race.ts` |
-| FR-33 | Low-stock notifications | `notification/notification.service.ts` | `test-module4.sh` |
+| FR-33 | Low-stock notifications | `notification/notification.service.ts` | `test-module4.sh`, `test-module4-low-stock.ts` |
 | FR-34 | Two-tier product matching | `agent/matching.service.ts` | `test-module5-phaseC.ts` [A] [B] |
 | FR-35 | Real-time stock validation | `agent/order.service.ts` | `test-module5-phaseD.ts` [B], `test-module5-race.ts` |
 | FR-36 | Insufficient-stock notification | `notification/notification.service.ts` | `test-module4-oos-notification.ts`, scenarios 5 |

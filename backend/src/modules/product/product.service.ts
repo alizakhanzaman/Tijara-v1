@@ -118,11 +118,20 @@ export async function listProducts(
   // Exclude variant children (parent_product_id != null) — the list shows simple
   // products + variant parents only; each parent carries a variant_count so the
   // UI can render it as a group. Children are viewed via GET /:id/variants.
+  // low_stock=true is the exception: stock lives on the variants, so it lists the
+  // sellable items themselves (simple products + variants), never the group rows.
+  const lowStock = query.low_stock === "true";
   const products = await prisma.product.findMany({
     where: {
       retailer_id: retailerId,
       is_active: true,
-      parent_product_id: null,
+      ...(lowStock
+        ? {
+            is_variant_parent: false,
+            stock_quantity: { lte: prisma.product.fields.low_stock_threshold },
+            AND: { OR: [{ parent_product_id: null }, { parent: { is_active: true } }] },
+          }
+        : { parent_product_id: null }),
       category: query.category,
       // MySQL's default collation is case-insensitive, so `contains` matches
       // regardless of case. Full semantic/AI search arrives with the AI service.
@@ -131,7 +140,9 @@ export async function listProducts(
     include: {
       _count: { select: { variants: { where: { is_active: true } } } },
     },
-    orderBy: { created_at: "desc" },
+    orderBy: lowStock
+      ? [{ stock_quantity: "asc" }, { product_name: "asc" }]
+      : { created_at: "desc" },
   });
   return products.map(({ _count, ...p }) => ({
     ...p,

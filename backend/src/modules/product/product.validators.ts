@@ -24,6 +24,7 @@ export const productIdParamSchema = z.object({
 export const listProductsQuerySchema = z.object({
   category: z.string().trim().min(1).optional(),
   search: z.string().trim().min(1).optional(),
+  low_stock: z.enum(["true", "false"]).optional(),
 });
 export type ListProductsQuery = z.infer<typeof listProductsQuerySchema>;
 

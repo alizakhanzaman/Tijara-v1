@@ -58,11 +58,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
       try {
         final products = await productService.listProducts();
         total = products.length;
-        low = products.where((pr) {
-          final qty = (pr['stock_quantity'] as num?)?.toInt() ?? 0;
-          final th = (pr['low_stock_threshold'] as num?)?.toInt() ?? 0;
-          return qty <= th;
-        }).length;
+      } catch (_) {}
+      try {
+        // Same list the Low stock screen shows, so the number always matches it.
+        low = (await productService.listProducts(lowStock: true)).length;
       } catch (_) {}
       try {
         unread = await notificationService.unreadCount();
@@ -154,9 +153,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           tone: PillTone.warning,
                           message:
                               '$_lowStock product${_lowStock == 1 ? '' : 's'} at or below '
-                              'the low-stock threshold — review your catalog.',
+                              'the low-stock threshold.',
                           trailing: TextButton(
-                            onPressed: () => context.go('/products'),
+                            onPressed: _openLowStock,
                             child: const Text('View'),
                           ),
                         ),
@@ -177,6 +176,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
       ),
     );
+  }
+
+  /// Only the low-stock items; restocking there updates the count here.
+  Future<void> _openLowStock() async {
+    await context.push('/products/low-stock');
+    if (mounted) _load();
   }
 
   /// Guided-onboarding nudge — appears while the shop or first product is
